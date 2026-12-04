@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Révision Bac AGOrA</title>
+  <meta name="description" content="Réviser le Bloc 2 du Bac Pro AGOrA (épreuve E2) avec des QCM.">
+  <meta name="theme-color" content="#1E3A8A">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Révision AGOrA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <a href="#/" class="marque">
+      <img src="icons/icon-192.png" alt="" width="32" height="32">
+      <span>Révision <strong>Bac AGOrA</strong></span>
+    </a>
+    <button id="btn-installer" class="btn-installer" hidden>Installer l'appli</button>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <nav class="onglets" aria-label="Navigation principale">
+    <a href="#/" data-onglet="accueil"><span aria-hidden="true">⌂</span>Accueil</a>
+    <a href="#/revoir" data-onglet="revoir"><span aria-hidden="true">↻</span>À revoir</a>
+    <a href="#/historique" data-onglet="historique"><span aria-hidden="true">≡</span>Mes résultats</a>
+  </nav>
+
+  <script src="data/referentiel.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
