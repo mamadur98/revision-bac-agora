@@ -734,8 +734,8 @@
   q("2.3.2", "2.3-A", "Visioconférence",
     "La gérante veut faire le point chaque mois avec Mme Morel, qui travaille à 30 km. Quel support est adapté ?",
     ["La visioconférence", "Le panneau d'affichage", "Une note de service", "Le registre des prêts"],
-    "La visioconférence sert à échanger à distance.",
-    "D16 · Dossier élève, Doc 3 et exercice (situation b)");
+    "La visioconférence sert à échanger à distance ; on ajoute le rendez-vous dans l'agenda partagé des deux personnes.",
+    "D16 · Dossier élève, exercice (situation b) · Fiche professeur, corrigé de l'exercice");
   q("2.3.2", "2.3-A", "Méthode",
     "Avant de diffuser une information, quelle est la première question à se poser ?",
     ["Qui a besoin de l'information (et qui ne doit pas l'avoir) ?", "Quelle police utiliser ?", "Combien de pages écrire ?", "Quel est le prix du support ?"],
@@ -835,10 +835,10 @@
     "Un espace collaboratif est un espace numérique commun, comme « Ludix-Commun ».",
     "D16 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.3.2", "2.3-B", "Consigne de sécurité",
-    "Une consigne de sécurité concerne le local de stockage : ne pas empiler les cartons au-delà de 1,80 m. Quel écrit faut-il ?",
-    ["Une note de service : c'est une consigne à appliquer", "Une note d'information", "Un courriel personnel", "Aucun écrit"],
-    "Une consigne à appliquer se diffuse par une note de service, écrite par la direction, datée, numérotée et signée.",
-    "D16 · Fiche élève, parties 1 et 4 · Dossier élève, exercice (situation e)");
+    "Chez Ludix Éveil, une consigne de sécurité concerne le local de stockage : ne pas empiler les cartons au-delà de 1,80 m. Quel support choisir ?",
+    ["Un affichage dans le local de stockage", "Un courriel à la gérante", "Une visioconférence", "Le dossier partagé seulement"],
+    "La consigne doit être vue sur place, au bon moment : on l'affiche dans le local.",
+    "D16 · Dossier élève, exercice (situation e) · Fiche professeur, corrigé de l'exercice");
   q("2.3.2", "2.3-B", "Documents confidentiels",
     "La réunion des associés pour approuver les comptes : où mettre les documents de la réunion ?",
     ["Dans un dossier à accès réservé", "Au panneau d'affichage de l'atelier", "Dans un courriel à tout le personnel", "Sur le bureau de l'ordinateur d'accueil"],
