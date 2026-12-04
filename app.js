@@ -21,8 +21,24 @@
     });
   });
 
+  // QCM par thème (data/themes.js) : 10 QCM par compétence, chacun sur une entreprise fictive.
+  var CAS = window.CAS_THEMES || {};
+  var QUESTIONS_THEMES = window.QUESTIONS_THEMES || [];
+
   var parId = {};
   TOUTES.forEach(function (q) { parId[q.id] = q; });
+  QUESTIONS_THEMES.forEach(function (q) { parId[q.id] = q; });
+
+  // QCM de thème publiés : questions non retirées, dans l'ordre du QCM (elles suivent la situation)
+  var qcmThemes = {};
+  QUESTIONS_THEMES.forEach(function (q) {
+    if (q.statut === "retiree" || !CAS[q.serie]) return;
+    (qcmThemes[q.serie] = qcmThemes[q.serie] || []).push(q);
+  });
+  function qcmDuTheme(codeComp) {
+    return Object.keys(qcmThemes).filter(function (s) { return s.indexOf("T" + codeComp + "-") === 0; }).sort();
+  }
+  function estTheme(code) { return /^T\d/.test(code); }
 
   // Séries : toutes les questions sont publiées, sauf celles que le professeur a retirées (statut « retiree »).
   // Les autres statuts (a_relire, relue, a_corriger) servent seulement au suivi de la relecture côté professeur.
@@ -80,10 +96,10 @@
     return etat;
   }
 
-  function meilleurScoreSerie(code) {
+  function meilleurScoreSerie(code, tentatives) {
     var best = null;
-    lire().tentatives.forEach(function (t) {
-      if (t.mode === "serie" && t.serie === code) {
+    (tentatives || lire().tentatives).forEach(function (t) {
+      if (t.mode !== "bac" && t.serie === code) {
         var p = t.bonnes / t.total;
         if (best === null || p > best) best = p;
       }
@@ -110,7 +126,8 @@
       var liste = (parComp[q.competence] = parComp[q.competence] || []);
       var cle = q.notion + "|" + q.source;
       if (!liste.some(function (x) { return x.cle === cle; })) {
-        liste.push({ cle: cle, notion: q.notion, source: q.source, explication: q.explication });
+        liste.push({ cle: cle, notion: q.notion, source: q.source, explication: q.explication,
+          exemple: estTheme(q.serie) ? nomSerie(q.serie) : "" });
       }
     });
     return parComp;
@@ -138,6 +155,10 @@
   }
   function nomSerie(code) {
     if (code === "BAC") return "Entraînement bac";
+    if (estTheme(code)) {
+      var morceaux = code.slice(1).split("-");
+      return "Thème " + morceaux[0] + " · QCM " + parseInt(morceaux[1], 10) + (CAS[code] ? " · " + CAS[code].entreprise : "");
+    }
     return "Activité " + code.split("-")[0] + " · Série " + lettreSerie(code);
   }
   function badge(e) {
@@ -182,6 +203,11 @@
         '<div><h2>Entraînement bac</h2><p>' + nbBac + ' questions tirées au hasard dans toutes les séries publiées du Bloc 2, pour t\'entraîner à l\'épreuve. Un nouveau tirage à chaque fois.</p></div>' +
         '<a class="btn principal" href="#/quiz/BAC">Commencer</a></section>';
     }
+    if (Object.keys(qcmThemes).length) {
+      h += '<section class="carte theme-appel">' +
+        '<div><h2>S\'entraîner à un thème</h2><p>Choisis une compétence et travaille-la à fond : 10 QCM de 10 questions par thème, chacun sur une entreprise.</p></div>' +
+        '<a class="btn principal" href="#/themes">Choisir un thème</a></section>';
+    }
 
     REF.activites.forEach(function (a) {
       h += '<section class="carte activite"><p class="surtitre">Activité ' + esc(a.code) + '</p><h2>' + esc(a.intitule) + '</h2>';
@@ -211,6 +237,70 @@
     rendre(h, "accueil");
   }
 
+  // ---------- Écrans : s'entraîner à un thème ----------
+  var NOTE_FICTIVES = 'Les entreprises de ces QCM sont inventées pour t\'entraîner. Les méthodes, les calculs et les règles sont ceux de ton cours : chaque correction te dit où les revoir.';
+
+  function ecranThemes() {
+    var tentatives = lire().tentatives;
+    var h = '<section class="carte"><h1>S\'entraîner à un thème</h1>' +
+      '<p>Choisis la compétence que tu veux travailler. Chaque thème contient 10 QCM de 10 questions, chacun sur une entreprise différente.</p>' +
+      '<p class="regle">' + NOTE_FICTIVES + '</p></section>';
+    REF.activites.forEach(function (a) {
+      h += '<section class="carte"><p class="surtitre">Activité ' + esc(a.code) + '</p><h2>' + esc(a.intitule) + '</h2><div class="liste-themes">';
+      a.competences.forEach(function (c) {
+        var qcm = qcmDuTheme(c.code);
+        if (!qcm.length) return;
+        var faits = qcm.filter(function (s) { return meilleurScoreSerie(s, tentatives) !== null; }).length;
+        h += '<a class="theme-lien" href="#/theme/' + esc(c.code) + '">' +
+          '<span class="theme-texte"><span class="code">' + esc(c.code) + '</span> ' + esc(c.intitule) + '</span>' +
+          '<span class="theme-info">' + qcm.length + ' QCM · ' + (faits ? faits + ' fait' + (faits > 1 ? 's' : '') : 'aucun fait') + '</span></a>';
+      });
+      h += '</div></section>';
+    });
+    rendre(h, "themes");
+  }
+
+  function ecranTheme(codeComp) {
+    var comp = competences[codeComp];
+    var qcm = qcmDuTheme(codeComp);
+    if (!comp || !qcm.length) {
+      rendre('<section class="carte info"><h2>Thème introuvable</h2><a class="btn" href="#/themes">Voir tous les thèmes</a></section>', "themes");
+      return;
+    }
+    var tentatives = lire().tentatives;
+    var h = '<section class="carte"><a href="#/themes" class="lien-retour">← Tous les thèmes</a>' +
+      '<p class="surtitre">Thème ' + esc(codeComp) + ' · Activité ' + esc(comp.activite) + '</p>' +
+      '<h1>' + esc(comp.intitule) + '</h1>' +
+      '<p class="regle">' + NOTE_FICTIVES + '</p>' +
+      '<p class="regle">Ces QCM servent à t\'entraîner : ils ne comptent pas pour valider la compétence (ce sont les séries A et B de l\'accueil qui comptent). Tes erreurs s\'ajoutent à « À revoir ».</p></section>' +
+      '<div class="series series-theme">';
+    qcm.forEach(function (s) {
+      var cas = CAS[s];
+      var best = meilleurScoreSerie(s, tentatives);
+      h += '<a class="serie" href="#/quiz/' + esc(s) + '">' +
+        '<span class="serie-nom">QCM ' + cas.numero + '</span>' +
+        '<span class="serie-entreprise">' + esc(cas.entreprise) + '</span>' +
+        '<span class="serie-info">' + esc(cas.secteur) + ' · ' + qcmThemes[s].length + ' questions</span>' +
+        '<span class="serie-score">' + (best === null ? 'Pas encore fait' : 'Meilleur : ' + pct(best)) + '</span></a>';
+    });
+    h += '</div>';
+    rendre(h, "themes");
+  }
+
+  function blocSituation(code, ouvert) {
+    var cas = CAS[code];
+    var h = '<details class="situation" id="situation"' + (ouvert ? ' open' : '') + '>' +
+      '<summary>📋 La situation · ' + esc(cas.entreprise) + '</summary>' +
+      '<p>' + esc(cas.contexte) + '</p><dl class="donnees">';
+    cas.donnees.forEach(function (d) {
+      var val = Array.isArray(d[1])
+        ? '<ul>' + d[1].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>'
+        : esc(d[1]);
+      h += '<div><dt>' + esc(d[0]) + '</dt><dd>' + val + '</dd></div>';
+    });
+    return h + '</dl></details>';
+  }
+
   // ---------- Écran : quiz ----------
   var quiz = null;
 
@@ -237,12 +327,17 @@
       liste = [];
       acts.forEach(function (a) { liste = liste.concat(melanger(parAct[a]).slice(0, quotas[a])); });
       liste = melanger(liste);
+    } else if (estTheme(code)) {
+      // QCM de thème : on garde l'ordre des questions, qui suivent la situation de l'entreprise
+      if (!qcmThemes[code]) return null;
+      liste = qcmThemes[code].slice();
     } else {
       if (!seriesPubliees[code]) return null;
       liste = melanger(seriesPubliees[code]);
     }
     return {
       code: code,
+      situationOuverte: true,
       questions: liste.map(function (q) {
         var ordre = melanger([0, 1, 2, 3]);
         return { q: q, ordre: ordre };
@@ -257,7 +352,7 @@
     if (!quiz || quiz.code !== code || quiz.termine) {
       quiz = preparerQuiz(code);
       if (!quiz || quiz.questions.length === 0) {
-        rendre('<section class="carte info"><h2>Série indisponible</h2><p>Cette série n\'est pas encore publiée par ton professeur.</p><a class="btn" href="#/">Retour à l\'accueil</a></section>', "accueil");
+        rendre('<section class="carte info"><h2>Série indisponible</h2><p>Cette série n\'est pas disponible.</p><a class="btn" href="#/">Retour à l\'accueil</a></section>', "accueil");
         return;
       }
     }
@@ -269,11 +364,14 @@
     var q = item.q;
     var n = quiz.questions.length;
     var comp = competences[q.competence];
+    var theme = estTheme(quiz.code);
+    var sortie = theme ? '#/theme/' + esc(q.competence) : '#/';
     var h = '<section class="carte quiz">' +
-      '<div class="quiz-tete"><a href="#/" class="lien-quitter" id="quitter">✕ Quitter</a>' +
+      '<div class="quiz-tete"><a href="' + sortie + '" class="lien-quitter" id="quitter">✕ Quitter</a>' +
       '<span class="quiz-titre">' + esc(nomSerie(quiz.code)) + '</span>' +
       '<span class="quiz-compteur">' + (quiz.index + 1) + ' / ' + n + '</span></div>' +
       '<div class="progression"><div style="width:' + (100 * quiz.index / n) + '%"></div></div>' +
+      (theme ? blocSituation(quiz.code, quiz.situationOuverte) : '') +
       '<p class="surtitre">Compétence ' + esc(comp.code) + ' · ' + esc(q.notion) + '</p>' +
       '<h2 class="question">' + esc(q.question) + '</h2><div class="choix" role="group" aria-label="Réponses">';
     item.ordre.forEach(function (k, pos) {
@@ -282,6 +380,8 @@
     h += '</div><div id="retour" aria-live="polite"></div></section>';
     rendre(h, "");
     quiz.repondu = false;
+    var situation = document.getElementById("situation");
+    if (situation) situation.addEventListener("toggle", function () { quiz.situationOuverte = situation.open; });
     app.querySelectorAll(".choix-btn").forEach(function (b) {
       b.addEventListener("click", function () { repondre(parseInt(b.getAttribute("data-k"), 10)); });
     });
@@ -331,7 +431,7 @@
     });
     var t = {
       date: new Date().toISOString(),
-      mode: quiz.code === "BAC" ? "bac" : "serie",
+      mode: quiz.code === "BAC" ? "bac" : (estTheme(quiz.code) ? "theme" : "serie"),
       serie: quiz.code,
       total: quiz.reponses.length,
       bonnes: bonnes,
@@ -354,6 +454,7 @@
       '<span class="score-pct">' + pct(p) + '</span></div>' +
       '<p>' + (p >= REF.seuil ? 'Bravo, tu atteins les 80 % !' : 'Il faut 80 % pour réussir. Revois les notions ci-dessous puis recommence.') + '</p>';
     if (t.mode === "bac") h += '<p class="regle">L\'entraînement bac ne compte pas pour valider les compétences, mais tes erreurs s\'ajoutent à « À revoir ».</p>';
+    if (t.mode === "theme") h += '<p class="regle">Les QCM de thème servent à t\'entraîner : ils ne comptent pas pour valider la compétence, mais tes erreurs s\'ajoutent à « À revoir ».</p>';
     h += '</section>';
 
     h += '<section class="carte"><h2>Par compétence</h2><ul class="competences">';
@@ -382,10 +483,20 @@
       h += '</ul></section>';
     }
 
-    h += '<div class="actions">' +
-      (t.mode === "bac" ? '<a class="btn principal" href="#/quiz/BAC" id="refaire">Nouveau tirage</a>'
-        : '<a class="btn principal" href="#/quiz/' + esc(t.serie) + '" id="refaire">Refaire la série</a>') +
-      '<a class="btn" href="#/">Accueil</a></div>';
+    if (t.mode === "theme") {
+      var comp = parId[t.reponses[0].id].competence;
+      var liste = qcmDuTheme(comp);
+      var suivant = liste[liste.indexOf(t.serie) + 1];
+      h += '<div class="actions">' +
+        (suivant ? '<a class="btn principal" href="#/quiz/' + esc(suivant) + '">QCM suivant : ' + esc(CAS[suivant].entreprise) + '</a>' : '') +
+        '<a class="btn' + (suivant ? '' : ' principal') + '" href="#/quiz/' + esc(t.serie) + '" id="refaire">Refaire ce QCM</a>' +
+        '<a class="btn" href="#/theme/' + esc(comp) + '">Les 10 QCM du thème</a></div>';
+    } else {
+      h += '<div class="actions">' +
+        (t.mode === "bac" ? '<a class="btn principal" href="#/quiz/BAC" id="refaire">Nouveau tirage</a>'
+          : '<a class="btn principal" href="#/quiz/' + esc(t.serie) + '" id="refaire">Refaire la série</a>') +
+        '<a class="btn" href="#/">Accueil</a></div>';
+    }
     rendre(h, "");
     // Le lien pointe vers l'adresse actuelle : on relance le quiz à la main.
     document.getElementById("refaire").addEventListener("click", function (ev) {
@@ -408,7 +519,9 @@
     codes.forEach(function (c) {
       h += '<section class="carte"><p class="surtitre">Compétence ' + esc(c) + '</p><h2>' + esc(competences[c].intitule) + '</h2><ul class="revoir">';
       parComp[c].forEach(function (x) {
-        h += '<li><p class="notion">' + esc(x.notion) + '</p><p>' + esc(x.explication) + '</p><p class="source">📘 ' + esc(x.source) + '</p></li>';
+        h += '<li><p class="notion">' + esc(x.notion) + '</p>' +
+          (x.exemple ? '<p class="discret">Erreur faite dans : ' + esc(x.exemple) + '</p>' : '') +
+          '<p>' + esc(x.explication) + '</p><p class="source">📘 ' + esc(x.source) + '</p></li>';
       });
       h += '</ul></section>';
     });
@@ -449,6 +562,9 @@
     var m = h.match(/^\/quiz\/([A-Z0-9.\-]+)$/);
     if (m) return ecranQuiz(m[1]);
     quiz = null;
+    var t = h.match(/^\/theme\/([0-9.]+)$/);
+    if (t) return ecranTheme(t[1]);
+    if (h === "/themes") return ecranThemes();
     if (h === "/revoir") return ecranRevoir();
     if (h === "/historique") return ecranHistorique();
     return ecranAccueil();

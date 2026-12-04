@@ -1,6 +1,6 @@
 /* Service worker : met l'appli en cache pour qu'elle marche sans connexion.
-   Pensez à changer VERSION quand vous modifiez l'appli (pas nécessaire pour questions.js). */
-var VERSION = "v2";
+   Pensez à changer VERSION quand vous modifiez l'appli (pas nécessaire pour questions.js et themes.js). */
+var VERSION = "v3";
 var CACHE = "revision-agora-" + VERSION;
 var FICHIERS = [
   "./",
@@ -10,6 +10,7 @@ var FICHIERS = [
   "./manifest.webmanifest",
   "./data/referentiel.js",
   "./data/questions.js",
+  "./data/themes.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
@@ -34,7 +35,8 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   var url = new URL(req.url);
   // Les QCM : on essaie d'abord le réseau (nouvelles séries publiées), sinon la copie en cache.
-  if (url.pathname.endsWith("/data/questions.js") || url.pathname.endsWith("/data/referentiel.js")) {
+  if (url.pathname.endsWith("/data/questions.js") || url.pathname.endsWith("/data/themes.js") ||
+      url.pathname.endsWith("/data/referentiel.js")) {
     e.respondWith(
       fetch(req).then(function (rep) {
         var copie = rep.clone();
