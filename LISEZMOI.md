@@ -4,6 +4,8 @@ Appli de révision du **Bloc 2** (épreuve E2) pour les élèves de Terminale Ba
 Elle s'installe sur téléphone et sur ordinateur, et fonctionne **sans connexion** une fois ouverte.
 Elle n'utilise **aucune IA**. Les résultats des élèves **restent sur leur appareil**, et rien n'est envoyé.
 
+**Adresse de l'appli** : https://mamadur98.github.io/revision-bac-agora/
+
 ## Ce qu'il y a dedans
 
 | Série | Questions | Compétences |
@@ -11,38 +13,44 @@ Elle n'utilise **aucune IA**. Les résultats des élèves **restent sur leur app
 | Activité 2.1 · Séries A et B | 25 chacune | 2.1.1 à 2.1.5 (5 questions par compétence) |
 | Activité 2.2 · Séries A et B | 30 chacune | 2.2.1 à 2.2.6 (5 questions par compétence) |
 | Activité 2.3 · Séries A et B | 20 chacune | 2.3.1 et 2.3.2 (10 questions par compétence) |
-| Entraînement bac | 20 | Tirage au hasard dans les séries publiées, nouveau à chaque fois |
+| Entraînement bac | 20 | Tirage au hasard dans toutes les séries, nouveau à chaque fois |
 
-Au total, 150 questions. Chacune donne sa compétence, une explication et sa **source** dans vos cours (fiche élève, dossier élève, diaporama, fiche professeur ou référentiel).
+Au total, 150 questions, **toutes en ligne**. Chacune donne sa compétence, la bonne réponse, une explication et sa **source** dans vos cours (fiche élève, dossier élève, diaporama, fiche professeur ou référentiel).
 
-**Validation** : une compétence est validée quand l'élève obtient **au moins 80 %** sur ses questions dans **deux séries différentes** (A et B).
+**Validation d'une compétence** : l'élève doit obtenir **au moins 80 %** sur les questions de cette compétence dans **deux séries différentes** (A et B).
 L'entraînement bac ne compte pas pour la validation, mais ses erreurs s'ajoutent à la liste « À revoir ».
 
-**Choix de contenu à signaler** :
+**Choix de contenu** :
 
 - La valorisation des stocks (CMUP, PEPS) n'est pas incluse, car le Dossier 2 manque.
 - La TVA au réel simplifié (CA12, acomptes) suit votre cours D11, comme vous l'avez demandé.
 
-## Valider les QCM avant publication
+## Relire les questions, avec des collègues
 
-1. Ouvrez `prof/index.html` (double-clic).
-2. Pour chaque question, cliquez sur **Valider** ou **À corriger**, en ajoutant une remarque si besoin. Vos choix sont gardés dans ce navigateur.
-3. Une série n'est visible par les élèves que si **toutes** ses questions sont validées.
-4. Cliquez sur **Télécharger le fichier à publier**. Vous obtenez `questions.js` dans vos Téléchargements.
-5. Remplacez `data/questions.js` par ce fichier, ou demandez à Claude de le faire et de corriger les questions marquées « À corriger ».
+Toutes les questions sont publiées. La relecture se fait au fur et à mesure, avant le 4 janvier.
+
+1. Ouvrez `prof/index.html` (double-clic), sur votre Mac.
+2. Pour chaque question, choisissez :
+   - **Relue, OK** : la question est juste ;
+   - **À corriger** + une remarque : elle reste visible en attendant la correction ;
+   - **Retirer** : elle est cachée aux élèves dès la prochaine mise à jour.
+3. Vos choix sont gardés dans ce navigateur. Utilisez toujours le même navigateur sur le même ordinateur.
+4. Pour une mise à jour, cliquez sur **Télécharger le fichier de relecture**. Le fichier `questions.js` arrive dans vos Téléchargements.
+5. Dites à Claude : « J'ai relu, le fichier est dans mes Téléchargements. » Il corrige les questions signalées et remet l'appli en ligne.
+
+Si un collègue relit sur son propre ordinateur, il fait la même chose et vous envoie son fichier `questions.js`.
 
 ## Les fichiers
 
 - `index.html`, `app.js`, `style.css` : l'appli élève.
 - `data/questions.js` : les QCM. `data/referentiel.js` : les compétences.
-- `prof/` : la page de validation. **Ne la mettez pas en ligne pour les élèves.**
+- `prof/` : la page de relecture. Elle reste sur votre Mac, **elle n'est pas en ligne**.
 - `manifest.webmanifest`, `sw.js`, `icons/` : l'installation et le fonctionnement hors ligne.
 
-## Mise en ligne
+## Mises à jour
 
-Pour que les élèves installent l'appli sur leur téléphone, elle doit être en ligne à une adresse **https**, par exemple avec GitHub Pages ou Netlify (gratuits).
-On met en ligne tout le dossier **sauf `prof/`**.
-Après une nouvelle publication de `questions.js`, les élèves reçoivent les nouvelles séries dès qu'ils rouvrent l'appli avec une connexion.
+Le code est sur GitHub : https://github.com/mamadur98/revision-bac-agora (dépôt public : les questions et leurs réponses y sont lisibles).
+Après une mise à jour, les élèves la reçoivent la prochaine fois qu'ils ouvrent l'appli avec une connexion.
 
 **Installer sur téléphone** :
 

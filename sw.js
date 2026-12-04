@@ -1,6 +1,6 @@
 /* Service worker : met l'appli en cache pour qu'elle marche sans connexion.
    Pensez à changer VERSION quand vous modifiez l'appli (pas nécessaire pour questions.js). */
-var VERSION = "v1";
+var VERSION = "v2";
 var CACHE = "revision-agora-" + VERSION;
 var FICHIERS = [
   "./",

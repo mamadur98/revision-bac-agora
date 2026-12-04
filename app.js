@@ -1,6 +1,6 @@
 /* Révision Bac AGOrA — appli élève
    - Aucune IA, aucune connexion : les questions sont dans data/questions.js.
-   - Seules les séries dont TOUTES les questions sont « valide » sont visibles.
+   - Toutes les questions sont publiées, sauf celles retirées par le professeur (statut « retiree »).
    - Les résultats restent sur l'appareil (localStorage), rien n'est envoyé. */
 (function () {
   "use strict";
@@ -24,16 +24,16 @@
   var parId = {};
   TOUTES.forEach(function (q) { parId[q.id] = q; });
 
-  // Séries : regroupées par code, publiées seulement si toutes les questions sont validées
+  // Séries : toutes les questions sont publiées, sauf celles que le professeur a retirées (statut « retiree »).
+  // Les autres statuts (a_relire, relue, a_corriger) servent seulement au suivi de la relecture côté professeur.
   var series = {};
   TOUTES.forEach(function (q) {
     (series[q.serie] = series[q.serie] || []).push(q);
   });
   var seriesPubliees = {};
   Object.keys(series).forEach(function (code) {
-    if (series[code].every(function (q) { return q.statut === "valide"; })) {
-      seriesPubliees[code] = series[code];
-    }
+    var visibles = series[code].filter(function (q) { return q.statut !== "retiree"; });
+    if (visibles.length) seriesPubliees[code] = visibles;
   });
   var questionsPubliees = TOUTES.filter(function (q) { return seriesPubliees[q.serie]; });
 
@@ -193,7 +193,7 @@
         if (pub) {
           h += '<a class="serie" href="#/quiz/' + esc(s) + '">' +
             '<span class="serie-nom">Série ' + esc(lettreSerie(s)) + '</span>' +
-            '<span class="serie-info">' + series[s].length + ' questions</span>' +
+            '<span class="serie-info">' + seriesPubliees[s].length + ' questions</span>' +
             '<span class="serie-score">' + (best === null ? 'Pas encore faite' : 'Meilleur : ' + pct(best)) + '</span></a>';
         } else {
           h += '<div class="serie verrou" aria-disabled="true"><span class="serie-nom">Série ' + esc(lettreSerie(s)) + '</span>' +

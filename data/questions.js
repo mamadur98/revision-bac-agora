@@ -1,8 +1,9 @@
 // Banque de QCM — Bac Pro AGOrA, Bloc 2 (E2)
 // Chaque question : compétence, série, notion, 4 choix (la bonne réponse est TOUJOURS le premier choix
 // dans ce fichier ; l'appli mélange l'ordre à l'affichage), explication et source dans les cours du professeur.
-// statut : "a_valider" (pas visible par les élèves), "valide" (publiée) ou "a_corriger".
-// Une série n'est visible par les élèves que si TOUTES ses questions sont « valide ».
+// Toutes les questions sont publiées. Le statut sert au suivi de la relecture par les professeurs :
+// "a_relire" (pas encore relue), "relue" (relue, OK), "a_corriger" (signalée, reste visible en attendant
+// la correction) ou "retiree" (cachée aux élèves).
 (function () {
   var Q = [];
   var compteur = {};
@@ -19,7 +20,7 @@
       bonne: 0,
       explication: explication,
       source: source,
-      statut: "a_valider",
+      statut: "a_relire",
       remarque: ""
     });
   }
