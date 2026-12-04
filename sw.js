@@ -1,6 +1,6 @@
 /* Service worker : met l'appli en cache pour qu'elle marche sans connexion.
    Pensez à changer VERSION quand vous modifiez l'appli (pas nécessaire pour questions.js et themes.js). */
-var VERSION = "v3";
+var VERSION = "v4";
 var CACHE = "revision-agora-" + VERSION;
 var FICHIERS = [
   "./",
@@ -18,7 +18,10 @@ var FICHIERS = [
 ];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS); }).then(function () { return self.skipWaiting(); }));
+  // cache: "reload" : on télécharge les fichiers à neuf (pas une vieille copie gardée par le navigateur)
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(FICHIERS.map(function (u) { return new Request(u, { cache: "reload" }); }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function (e) {
