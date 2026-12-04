@@ -44,7 +44,8 @@ def elisions(t):
         return [elisions(x) for x in t]
     t = re.sub(r"\b([Dd])e ([aeiouyéèêâîôûAEIOUYÉÈÊÂÎÔ][a-zà-ÿ])", lambda m: m.group(1) + "'" + m.group(2), t)
     t = re.sub(r"\b([Qq])ue ([aeiouyéèê][a-zà-ÿ])", lambda m: m.group(1) + "u'" + m.group(2), t)
-    for a, b in ((" de le ", " du "), (" de les ", " des "), (" à le ", " au "), (" à les ", " aux ")):
+    for a, b in ((" de le ", " du "), (" de les ", " des "), (" à le ", " au "), (" à les ", " aux "),
+                 (" de Les ", " des "), (" à Les ", " aux ")):  # nom d'entreprise : « de Les Jouets » -> « des Jouets »
         t = t.replace(a, b)
     return t
 

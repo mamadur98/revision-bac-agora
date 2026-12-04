@@ -151,8 +151,10 @@ def cas():
                    f"Une hausse de prix est une décision qui revient à la responsable ({resp}) : l'assistant(e) ne l'accepte pas seul(e) et demande une confirmation écrite.",
                    S_IMPREVU)
 
-        manque = ELEMENTS_COURRIEL[i % 5]
-        objet = "" if manque == ELEMENTS_COURRIEL[0] else f"Commande – {ref} {art} – {qte} unités"
+        # La référence figure toujours dans l'objet : on ne la fait donc jamais « manquer » (sinon deux réponses possibles).
+        manque = ELEMENTS_COURRIEL[[0, 2, 3, 4][i % 4]]
+        objet = "" if manque == ELEMENTS_COURRIEL[0] else (
+            f"Commande – {ref} {art}" + ("" if manque == ELEMENTS_COURRIEL[2] else f" – {qte} unités"))
         designation = "les articles" if manque == ELEMENTS_COURRIEL[1] else f"{arts}, référence {ref}"
         quantite = "" if manque == ELEMENTS_COURRIEL[2] else f"{qte} "
         date = "" if manque == ELEMENTS_COURRIEL[3] else f" Merci de nous livrer au plus tard le jour {livraison}."
