@@ -131,21 +131,21 @@ def cas():
                      "Le lettrage relie par une même lettre une facture, ses avoirs et son règlement.", S_EX)
         q_solde = Q("Justifier le solde",
                     f"Après le paiement de {n2}, que doit encore {nom} à {fourn} ?",
-                    f"{eur2(m3)} : la facture {n3}, la seule ligne sans lettre",
-                    distincts(f"{eur2(m3)} : la facture {n3}, la seule ligne sans lettre",
-                              [f"{eur2(m3 + m2)} : les factures {n2} et {n3}", "0,00 € : tout est payé",
+                    f"{eur2(m3)} : la facture {n3}, sans lettre",
+                    distincts(f"{eur2(m3)} : la facture {n3}, sans lettre",
+                              [f"{eur2(m3 + m2)} : les factures {n2} et {n3}", "0,00 € : toutes les factures sont payées",
                                f"{eur2(av1)} : l'avoir sur {n1}", f"{eur2(m1)} : la facture {n1}"]),
                     "Une ligne sans lettre est une facture qui reste à payer : c'est elle qui explique le solde.", S_EX)
         q_bap = Q("Bon à payer",
                   f"Une autre facture de {fourn} arrive sans bon à payer signé. Que fais-tu ?",
                   f"Je la bloque et je préviens {resp}",
-                  ["Je la paie : le fournisseur attend", "Je signe moi-même le bon à payer", "Je la paie à moitié"],
+                  ["Je la paie tout de suite : le fournisseur attend", "Je signe moi-même le bon à payer", "Je la paie à moitié en attendant"],
                   "Piège : payer une facture sans bon à payer. Le BAP est l'accord écrit du responsable, après contrôle de la facture.",
                   S_PIEGES)
         q_quand = Q("Payer à l'échéance",
                     f"Un collègue veut payer {n2} dès aujourd'hui, avant l'échéance, « pour être tranquille ». Qu'en penses-tu ?",
-                    "On paie à l'échéance : l'argent reste dans l'entreprise jusque-là",
-                    ["Bonne idée : plus tôt c'est mieux", "On paie toujours 10 jours après l'échéance",
+                    "On paie à l'échéance, ni avant, ni après",
+                    ["Bonne idée : le plus tôt est le mieux pour l'entreprise", "On paie toujours 10 jours après l'échéance, pas avant",
                      "On attend la relance du fournisseur"],
                     "Procédure : je paie à l'échéance, ni avant, ni après.", S_PROC)
         nb_f = 2 + i % 3
@@ -157,19 +157,19 @@ def cas():
                     S_LOI)
         q_loi = Q("Délai légal",
                   f"{fourn} propose à {nom} de payer à 90 jours date de facture. Est-ce possible ?",
-                  "Non : entre professionnels, le délai convenu est au maximum de 60 jours après la date de la facture",
-                  ["Oui : le délai est libre", "Oui, si le montant est inférieur à 10 000 €", "Non : le maximum est de 10 jours"],
+                  "Non : 60 jours au maximum après la date de la facture",
+                  ["Oui : le délai est libre si les deux entreprises sont d'accord", "Oui, si le montant est inférieur à 10 000 €", "Non : 10 jours au maximum après la date de la facture"],
                   "Le délai convenu entre professionnels est au maximum de 60 jours après la date de la facture ; sans accord, 30 jours après la livraison.",
                   S_LOI)
         q_relance = Q("Payer deux fois",
                       f"{fourn} envoie une relance pour la facture {n1}. Que fais-tu avant de payer ?",
-                      f"Je vérifie le lettrage du compte 401 : {n1} est déjà lettrée, donc déjà payée",
-                      ["Je paie tout de suite pour éviter les pénalités", "Je paie la moitié", "Je demande un avoir"],
+                      f"Je vérifie le compte 401 : {n1} est lettrée, donc déjà payée",
+                      ["Je paie tout de suite, pour éviter les pénalités de retard et l'indemnité", "Je paie la moitié et j'attends la réponse", "Je demande un avoir au fournisseur"],
                       "Piège : payer deux fois après une relance. On vérifie le lettrage du compte 401 avant de payer.", S_PIEGES)
         q_rib = Q("RIB",
                   f"Un courriel de « {fourn} » demande de payer {n2} sur un nouveau RIB. Que fais-tu ?",
-                  "J'appelle le numéro de la fiche fournisseur avant tout changement",
-                  ["J'utilise le nouveau RIB du courriel", "Je réponds au courriel pour confirmer", "Je paie sur les deux RIB"],
+                  "J'appelle le numéro de la fiche fournisseur",
+                  ["J'utilise le nouveau RIB : le courriel vient du fournisseur", "Je réponds au courriel pour demander une confirmation du RIB", "Je paie la moitié sur chaque RIB"],
                   "Piège : changer de RIB sur un simple courriel. On utilise le RIB de la fiche fournisseur et on appelle le numéro connu.",
                   S_PIEGES)
         q_st = Q("Fournisseur, sous-traitant, prestataire",
@@ -181,7 +181,7 @@ def cas():
         q_echeancier = Q("Échéancier",
                          f"À quoi sert l'échéancier de {nom} ?",
                          "À lister les factures à payer, classées par échéance",
-                         ["À lister les clients qui doivent de l'argent", "À calculer la TVA du mois", "À ranger les bons de livraison"],
+                         ["À lister les factures des clients, classées par échéance", "À calculer la TVA du mois", "À ranger les bons de livraison"],
                          "Échéancier : liste des factures à payer, classées par échéance. On le surveille pour éviter les pénalités.",
                          S_VOCA)
         pool = [q_quand, q_penal, q_loi, q_relance, q_rib, q_st, q_echeancier]

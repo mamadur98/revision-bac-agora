@@ -47,7 +47,7 @@
     "D1 · Fiche élève, partie 3 « Les calculs à savoir faire »");
   q("2.1.1", "2.1-A", "Stock de sécurité",
     "Qu'est-ce que le stock de sécurité ?",
-    ["Une réserve en plus, en cas de retard de livraison ou de hausse des ventes", "La quantité consommée pendant le délai de livraison", "Le niveau à ne pas dépasser", "Le comptage réel des articles présents"],
+    ["Une réserve en cas de retard de livraison ou de hausse des ventes", "La quantité consommée entre la commande et la livraison des articles", "Le niveau à ne pas dépasser", "Le comptage réel des articles présents"],
     "Le stock de sécurité est une réserve en plus. Attention à ne pas le confondre avec le stock minimum, qui est la quantité consommée pendant le délai.",
     "D1 · Fiche élève, partie 2 « Le vocabulaire » et partie 5 « Les pièges »");
   q("2.1.1", "2.1-A", "Point de commande",
@@ -74,19 +74,19 @@
     "D3 · Fiche élève, partie 3 « Exemple résolu » et partie 5 « Les pièges »");
   q("2.1.2", "2.1-A", "Avoir",
     "Qu'est-ce qu'un avoir ?",
-    ["Un document du fournisseur qui annule tout ou partie d'une facture", "Un document du magasin qui liste les articles refusés", "Un paiement d'avance au fournisseur", "Une remise accordée sur le bon de commande"],
+    ["Un document du fournisseur qui annule tout ou partie d'une facture", "Un document du magasin qui liste les articles refusés à la réception", "Un paiement d'avance au fournisseur", "Une remise accordée sur le bon de commande"],
     "L'avoir est établi par le fournisseur : il annule tout ou partie d'une facture (par exemple l'avoir de 147 € TTC de Bois & Formes).",
     "D3 · Fiche élève, partie 2 « Le vocabulaire »");
   q("2.1.2", "2.1-A", "Facture non conforme",
     "Tu découvres une erreur sur une facture d'achat. Que fais-tu ?",
-    ["Je préviens mon responsable et je réclame un avoir au fournisseur", "Je paie la facture et je réclamerai plus tard", "Je corrige moi-même le montant sur la facture", "J'enregistre la facture dans le PGI sans rien dire"],
+    ["Je préviens mon responsable et je réclame un avoir au fournisseur", "Je paie la facture et je réclamerai plus tard", "Je corrige moi-même le montant sur la facture", "J'enregistre la facture dans le PGI sans rien dire à mon responsable"],
     "On n'enregistre et on ne fait payer une facture que si elle est conforme. Sinon : prévenir le responsable et réclamer un avoir.",
     "D3 · Fiche élève, partie 4 « La méthode » et partie 5 « Les pièges »");
 
   // 2.1.3 · D4
   q("2.1.3", "2.1-A", "Champ",
     "Dans une table de base de données, qu'est-ce qu'un champ ?",
-    ["Une colonne : un type d'information (téléphone, courriel, délai…)", "Une ligne : tout ce qu'on sait sur un élément", "Le code unique de chaque fournisseur", "Le fichier complet des fournisseurs"],
+    ["Une colonne : un type d'information (téléphone, courriel, délai…)", "Une ligne : toutes les informations sur un seul fournisseur ou un seul client", "Le code unique de chaque fournisseur", "Le fichier complet des fournisseurs"],
     "Le champ est une colonne de la table. La ligne, c'est l'enregistrement ; le code unique, c'est l'identifiant.",
     "D4 · Fiche élève, partie 2 « Le vocabulaire »");
   q("2.1.3", "2.1-A", "Enregistrement",
@@ -128,7 +128,7 @@
     "D5 · Fiche élève, partie 2 « Le vocabulaire »");
   q("2.1.4", "2.1-A", "Avertissement",
     "« Dès 3 ans » sur une boîte de jouet, c'est…",
-    ["un conseil d'âge, différent de l'avertissement obligatoire sur les moins de 36 mois", "l'avertissement obligatoire", "le marquage CE", "le numéro de lot"],
+    ["un conseil d'âge, différent de l'avertissement obligatoire", "l'avertissement obligatoire sur les dangers pour les moins de 36 mois", "le marquage CE", "le numéro de lot"],
     "Il ne faut pas confondre le conseil d'âge « Dès 3 ans » et l'avertissement obligatoire « Ne convient pas aux enfants de moins de 36 mois ».",
     "D5 · Fiche élève, partie 5 « Les pièges à éviter »");
   q("2.1.4", "2.1-A", "Traçabilité",
@@ -140,17 +140,17 @@
   // 2.1.5 · D6
   q("2.1.5", "2.1-A", "Jour ouvré",
     "Qu'est-ce qu'un jour ouvré ?",
-    ["Un jour de travail, du lundi au vendredi, hors jours fériés", "Tous les jours de la semaine", "Du lundi au samedi", "Un jour où l'entreprise est fermée"],
+    ["Un jour de travail, du lundi au vendredi, hors jours fériés", "Tous les jours de la semaine", "Un jour de la semaine, du lundi au samedi, jours fériés compris", "Un jour où l'entreprise est fermée"],
     "Un jour ouvré est un jour de travail, du lundi au vendredi (hors jours fériés). Dans un planning, on ne compte pas le samedi ni le dimanche.",
     "D6 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.1.5", "2.1-A", "Tâche critique",
     "Qu'est-ce qu'une tâche critique ?",
-    ["Une tâche sans marge : son retard retarde toute la commande", "La tâche la plus longue du planning", "La première tâche du planning", "Une tâche qu'on peut supprimer"],
+    ["Une tâche sans marge : son retard retarde toute la commande", "La tâche la plus longue du planning, celle qui coûte le plus cher", "La première tâche du planning", "Une tâche qu'on peut supprimer"],
     "Une tâche critique n'a pas de marge : tout retard sur elle retarde la date de fin.",
     "D6 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.1.5", "2.1-A", "Marge",
     "Qu'est-ce que la marge d'une tâche ?",
-    ["Le nombre de jours de retard possibles sans changer la date de fin", "La durée de la tâche", "Le bénéfice réalisé sur la commande", "Le temps de pause entre deux tâches"],
+    ["Le nombre de jours de retard possibles sans changer la date de fin", "La durée de la tâche", "Le bénéfice réalisé sur la commande", "Le temps de pause prévu pour les salariés entre deux tâches du planning"],
     "La marge, ce sont les jours de retard possibles sans changer la date de fin.",
     "D6 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.1.5", "2.1-A", "Tâches antérieures",
@@ -176,7 +176,7 @@
     "D1 · Fiche élève, partie 2 « Le vocabulaire »");
   q("2.1.1", "2.1-B", "Écart d'inventaire",
     "À l'inventaire, tu constates un écart avec la fiche de stock. Que fais-tu ?",
-    ["Je cherche la cause, j'informe mon responsable et je corrige la fiche", "Je corrige la fiche sans rien dire", "Je ne fais rien, c'est normal", "Je commande la quantité manquante"],
+    ["Je cherche la cause, j'informe mon responsable et je corrige la fiche", "Je corrige la fiche tout de suite, sans chercher la cause ni prévenir personne", "Je ne fais rien, c'est normal", "Je commande la quantité manquante"],
     "S'il y a un écart, on cherche la cause (casse, vol, erreur de saisie), on informe son responsable et on corrige la fiche.",
     "D1 · Fiche élève, partie 4 « La méthode », étape 5");
   q("2.1.1", "2.1-B", "Surstockage",
@@ -186,12 +186,12 @@
     "D1 · Fiche élève, partie 2 « Le vocabulaire »");
   q("2.1.1", "2.1-B", "Rupture de stock",
     "Quelle est la conséquence d'une rupture de stock ?",
-    ["Des ventes perdues ou une production arrêtée", "Trop d'argent immobilisé", "Des frais de stockage plus élevés", "Un stock maximum dépassé"],
+    ["Des ventes perdues ou une production arrêtée", "Trop d'argent immobilisé", "Des frais de stockage plus élevés que prévu dans l'année", "Un stock maximum dépassé"],
     "Une rupture de stock, c'est quand il n'y a plus d'articles disponibles : ventes perdues, production arrêtée.",
     "D1 · Fiche élève, partie 2 « Le vocabulaire »");
   q("2.1.1", "2.1-B", "Fiche de stock",
     "Stock au 1er janvier : 500. Le 5 janvier, 180 articles sortent. Le stock d'alerte est de 320. Que fais-tu ?",
-    ["Le stock est de 320 : je commande, le stock d'alerte est atteint", "Le stock est de 680 : je ne commande pas", "Le stock est de 320 : j'attends qu'il passe en dessous", "Le stock est de 180 : je commande"],
+    ["Le stock est de 320 : je commande, le stock d'alerte est atteint", "Le stock est de 680 : je ne commande pas", "Le stock est de 320 : j'attends qu'il passe sous le stock d'alerte", "Le stock est de 180 : je commande"],
     "500 − 180 = 320 : le stock d'alerte est atteint, on passe commande le jour même.",
     "D1 · Fiche élève, partie 4 « La méthode : tenir une fiche de stock »");
 
@@ -213,24 +213,24 @@
     "D3 · Fiche élève, partie 3 « L'enregistrement d'une facture d'achat »");
   q("2.1.2", "2.1-B", "Enregistrer un avoir",
     "Comment s'enregistre un avoir reçu d'un fournisseur ?",
-    ["À l'envers d'une facture : le compte 401 au débit", "Comme une facture : le compte 401 au crédit", "Uniquement au compte 607", "On ne l'enregistre pas"],
+    ["À l'envers d'une facture : le compte 401 au débit", "Comme une facture d'achat : le compte 401 au crédit", "Uniquement au compte 607", "On ne l'enregistre pas"],
     "Un avoir s'enregistre à l'envers d'une facture : le compte fournisseur 401 passe au débit.",
     "D3 · Fiche élève, partie 3");
   q("2.1.2", "2.1-B", "Rapprochement facture / bon de réception",
     "La facture indique 600 porteurs. Le bon de réception indique 590 acceptés et 10 cassés refusés. Que conclus-tu ?",
-    ["La facture n'est pas conforme : 10 porteurs refusés sont facturés", "La facture est conforme", "Il faut payer 600 porteurs", "Il faut comparer avec le bon de livraison"],
+    ["La facture n'est pas conforme : 10 porteurs refusés sont facturés", "La facture est conforme : 600 porteurs ont bien été commandés et livrés", "Il faut payer 600 porteurs", "Il faut comparer avec le bon de livraison"],
     "On compare la quantité facturée avec la quantité acceptée au bon de réception : 600 facturés pour 590 acceptés, la facture n'est pas conforme. On réclame un avoir.",
     "D3 · Fiche élève, partie 2 (bon de réception, rapprochement) et partie 4 « La méthode »");
 
   // 2.1.3 · D4
   q("2.1.3", "2.1-B", "Journal des mises à jour",
     "Que note-t-on dans le journal des mises à jour ?",
-    ["La date, le code, le champ, l'ancienne et la nouvelle valeur, la source", "Seulement la nouvelle valeur", "Le mot de passe de la personne qui modifie", "Le montant des factures du fournisseur"],
+    ["La date, le code, le champ, l'ancienne et la nouvelle valeur, la source", "Seulement la nouvelle valeur", "Le nom et le mot de passe de la personne qui modifie, avec la nouvelle valeur", "Le montant des factures du fournisseur"],
     "Chaque changement laisse une trace : date, code, champ, ancienne valeur, nouvelle valeur, source.",
     "D4 · Fiche élève, partie 4 « La méthode », étape 4");
   q("2.1.3", "2.1-B", "Fraude au changement de RIB",
     "Tu reçois un courriel urgent qui demande de changer le RIB d'un fournisseur. Que fais-tu ?",
-    ["Je ne modifie rien, j'appelle le fournisseur au numéro déjà connu et je préviens ma responsable", "Je modifie le RIB tout de suite, c'est urgent", "Je réponds au courriel pour demander confirmation", "Je supprime la fiche du fournisseur"],
+    ["J'appelle le fournisseur au numéro déjà connu et je préviens ma responsable", "Je modifie le RIB tout de suite, c'est urgent", "Je réponds au courriel pour demander une confirmation, puis je modifie le RIB", "Je supprime la fiche du fournisseur"],
     "Un doute (changement de RIB, message urgent, expéditeur inconnu) : on ne modifie rien, on appelle au numéro déjà connu et on prévient sa responsable.",
     "D4 · Fiche élève, partie 4 « La méthode », étape 5");
   q("2.1.3", "2.1-B", "Archiver",
@@ -245,7 +245,7 @@
     "D4 · Fiche élève, partie 2 et partie 5 « Les règles de sécurité et le RGPD »");
   q("2.1.3", "2.1-B", "Sécurité de la base",
     "Quelle règle de sécurité s'applique à la base de données ?",
-    ["Seules les personnes autorisées la modifient, et on ne partage pas son mot de passe", "Tout le personnel peut la modifier librement", "On partage le mot de passe avec l'équipe pour gagner du temps", "On ne la sauvegarde jamais"],
+    ["Seules les personnes autorisées la modifient, avec leur propre mot de passe", "Tout le personnel peut la modifier librement", "On partage le mot de passe avec l'équipe pour gagner du temps en cas d'absence", "On ne la sauvegarde jamais"],
     "Seules les personnes autorisées modifient la base ; on ne partage pas son mot de passe ; la base est sauvegardée régulièrement.",
     "D4 · Fiche élève, partie 5 « Les règles de sécurité et le RGPD »");
 
@@ -262,7 +262,7 @@
     "D5 · Fiche élève, partie 2 « Le vocabulaire »");
   q("2.1.4", "2.1-B", "FDS",
     "Qu'est-ce qu'une FDS ?",
-    ["La fiche de données de sécurité d'un produit dangereux", "La facture du fournisseur de sécurité", "La fiche de déclaration de stock", "Le formulaire de déclaration de TVA"],
+    ["La fiche de données de sécurité d'un produit dangereux", "La facture du fournisseur de sécurité", "La fiche de déclaration de stock", "Le formulaire de déclaration des produits soumis à la TVA"],
     "La FDS est la fiche de données de sécurité d'un produit dangereux, par exemple les vernis.",
     "D5 · Fiche élève, partie 2 « Le vocabulaire »");
   q("2.1.4", "2.1-B", "Filière REP",
@@ -272,7 +272,7 @@
     "D5 · Fiche élève, partie 2 et partie 3 « L'environnement »");
   q("2.1.4", "2.1-B", "Vérifier une étiquette",
     "Sur l'étiquette d'un jouet, le numéro de lot est absent. Que fais-tu ?",
-    ["Je ne valide pas l'étiquette et je préviens ma responsable", "Je valide l'étiquette, ce n'est pas important", "J'ajoute moi-même un numéro au hasard", "Je retire le marquage CE"],
+    ["Je ne valide pas l'étiquette et je préviens ma responsable", "Je valide l'étiquette : le numéro de lot n'est pas obligatoire", "J'ajoute moi-même un numéro au hasard", "Je retire le marquage CE"],
     "S'il manque quelque chose sur l'étiquette, on ne la valide pas et on prévient sa responsable.",
     "D5 · Fiche élève, partie 4 « Vérifier une étiquette de jouet », étape 5");
 
@@ -304,13 +304,13 @@
     "D6 · Fiche élève, partie 1 « Le vocabulaire » (jour ouvré)");
 
   // =====================================================================
-  // ACTIVITÉ 2.2 · SÉRIE A (30 questions)
+  // ACTIVITÉ 2.2 · SÉRIE A (40 questions)
   // =====================================================================
 
   // 2.2.1 · D7
   q("2.2.1", "2.2-A", "Réciprocité",
     "Ludix reçoit un virement d'un client. Où apparaît-il ?",
-    ["Au débit du compte 512 chez Ludix, au crédit sur le relevé de la banque", "Au crédit du compte 512 et au crédit du relevé", "Au débit du compte 512 et au débit du relevé", "Au crédit du compte 512, au débit du relevé"],
+    ["Au débit du compte 512 chez Ludix, au crédit sur le relevé de la banque", "Au crédit du compte 512 et au crédit du relevé", "Au débit du compte 512 et au débit du relevé", "Au crédit du compte 512 chez Ludix, au débit sur le relevé de la banque"],
     "Réciprocité : les deux documents sont tenus en sens inverse. Un encaissement est au débit chez Ludix (512) et au crédit sur le relevé.",
     "D7 · Fiche élève, partie 2 « La réciprocité »");
   q("2.2.1", "2.2-A", "Opération non pointée",
@@ -320,7 +320,7 @@
     "D7 · Fiche élève, partie 3 « La méthode », étape 3, et partie 5 « Les pièges »");
   q("2.2.1", "2.2-A", "Chèque non encaissé",
     "Le chèque n° 4522, émis par Ludix, n'apparaît pas encore sur le relevé. Faut-il l'enregistrer chez Ludix ?",
-    ["Non : il est déjà enregistré chez Ludix, on le surveille sur le relevé suivant", "Oui : on l'enregistre une deuxième fois", "Oui : on l'annule dans le compte 512", "Non : on le supprime du compte 512"],
+    ["Non : il est déjà enregistré, on le surveille sur le relevé suivant", "Oui : on l'enregistre une deuxième fois, quand il arrive sur le relevé", "Oui : on l'annule dans le compte 512", "Non : on le supprime du compte 512"],
     "Un chèque pas encore encaissé est déjà dans le 512 de Ludix : on ne fait rien, on le surveille sur le relevé suivant.",
     "D7 · Fiche élève, partie 5 « Les pièges à éviter »");
   q("2.2.1", "2.2-A", "Frais bancaires",
@@ -342,7 +342,7 @@
     "D8 · Fiche élève, partie 3 « Calculer une échéance »");
   q("2.2.2", "2.2-A", "Bon à payer",
     "Qu'est-ce que le bon à payer (BAP) ?",
-    ["L'accord écrit du responsable, après contrôle de la facture", "Le chèque envoyé au fournisseur", "La facture du fournisseur", "Le relevé de la banque"],
+    ["L'accord écrit du responsable, après contrôle de la facture", "Le chèque envoyé au fournisseur", "La facture du fournisseur", "Le relevé de la banque qui prouve que la facture est bien payée"],
     "Le BAP est l'accord écrit du responsable après contrôle de la facture. Sans BAP, on bloque la facture et on prévient Mme Morel.",
     "D8 · Fiche élève, partie 1 et partie 6 « Les pièges »");
   q("2.2.2", "2.2-A", "Payer à l'échéance",
@@ -379,12 +379,12 @@
     "D9 · Fiche élève, partie 1 « Le vocabulaire » et partie 3 « La méthode »");
   q("2.2.3", "2.2-A", "Pièce justificative",
     "On te demande de saisir une opération, mais tu n'as aucune pièce justificative. Que fais-tu ?",
-    ["Je demande la pièce : pas d'écriture sans pièce justificative", "Je saisis l'opération de mémoire", "J'invente un numéro de pièce", "Je la saisis et je chercherai la pièce plus tard"],
+    ["Je demande la pièce : pas d'écriture sans pièce justificative", "Je saisis l'opération de mémoire", "J'invente un numéro de pièce", "Je la saisis tout de suite et je chercherai la pièce en fin de mois"],
     "Toute écriture part d'une pièce justificative (avis de virement, ticket de caisse…).",
     "D9 · Fiche élève, partie 3 étape 1 et partie 6 « Les pièges »");
   q("2.2.3", "2.2-A", "Plafond des espèces",
     "Un client professionnel veut payer 1 200 € en espèces. Que fais-tu ?",
-    ["Je refuse et je propose un virement ou un chèque", "J'accepte, l'argent est bienvenu", "J'accepte si le client signe un reçu", "J'accepte 1 200 € en deux tickets"],
+    ["Je refuse et je propose un virement ou un chèque", "J'accepte, l'argent est bienvenu", "J'accepte, si le client signe un reçu avec son nom et la date", "J'accepte 1 200 € en deux tickets"],
     "Quand un professionnel paie ou est payé, c'est 1 000 € au maximum en espèces.",
     "D9 · Fiche élève, partie 4 « Trois règles » et partie 6 « Les pièges »");
 
@@ -401,7 +401,7 @@
     "D10 · Fiche élève, partie 4 « La CA3 de février 2027 »");
   q("2.2.4", "2.2-A", "Crédit de TVA",
     "La TVA déductible du mois est plus élevée que la TVA collectée. Que se passe-t-il ?",
-    ["C'est un crédit de TVA : rien à payer, il se reporte sur la déclaration suivante", "L'entreprise doit payer la différence", "L'entreprise ne dépose pas de déclaration", "La TVA déductible est perdue"],
+    ["Crédit de TVA : rien à payer, il se reporte sur la déclaration suivante", "L'entreprise doit payer la différence à l'État avec la déclaration suivante", "L'entreprise ne dépose pas de déclaration", "La TVA déductible est perdue"],
     "Un résultat négatif n'est pas « à payer » : c'est un crédit de TVA, reporté en ligne 22 de la déclaration suivante.",
     "D10 · Fiche élève, partie 1 et partie 6 « Les pièges »");
   q("2.2.4", "2.2-A", "TVA sur immobilisations",
@@ -411,19 +411,19 @@
     "D10 · Fiche élève, partie 3 « La méthode » et partie 6 « Les pièges »");
   q("2.2.4", "2.2-A", "TVA non déductible",
     "Ludix achète une voiture de tourisme pour son commercial. Que fait-on de la TVA ?",
-    ["Elle n'est pas déductible : elle n'entre pas dans la déclaration", "On la met en ligne 19", "On la met en ligne 20", "On la met en TVA collectée"],
+    ["Elle n'est pas déductible : elle n'entre pas dans la déclaration", "On la met en ligne 19", "On la met en ligne 20, avec la TVA déductible sur les biens et services", "On la met en TVA collectée"],
     "La TVA d'un véhicule de tourisme n'est pas déductible : elle n'entre nulle part dans la CA3.",
     "D10 · Fiche élève, partie 4 et partie 5 « Les règles à connaître »");
 
   // 2.2.5 · D12
   q("2.2.5", "2.2-A", "Montants TTC",
     "Dans un budget de trésorerie, quels montants utilise-t-on ?",
-    ["Les montants TTC : ce qui est vraiment payé", "Les montants HT", "Les montants hors frais de port", "Les montants du compte de résultat"],
+    ["Les montants TTC : ce qui est vraiment payé", "Les montants HT", "Les montants TTC, mais sans les frais de port payés", "Les montants du compte de résultat"],
     "Le budget de trésorerie prend les montants TTC, c'est-à-dire l'argent qui entre ou sort vraiment.",
     "D12 · Fiche élève, partie 1 et partie 4 « Les règles à connaître »");
   q("2.2.5", "2.2-A", "Charge non décaissée",
     "Doit-on inscrire la dotation aux amortissements dans le budget de trésorerie ?",
-    ["Non : c'est une charge non décaissée, aucun argent ne sort", "Oui, chaque mois", "Oui, en fin d'année", "Oui, mais en encaissement"],
+    ["Non : c'est une charge non décaissée, aucun argent ne sort", "Oui, chaque mois", "Oui : c'est une charge de l'entreprise, à payer en fin d'année", "Oui, mais en encaissement"],
     "L'amortissement est une charge, mais aucun argent ne sort : il ne va pas dans le budget de trésorerie.",
     "D12 · Fiche élève, partie 1 et partie 5 « Les pièges »");
   q("2.2.5", "2.2-A", "Trésorerie de fin de mois",
@@ -469,8 +469,60 @@
     "Règle d'or : un investissement durable se finance par une ressource durable. Exemple : la machine de 24 000 € financée par emprunt laisse le FR à 81 200 €.",
     "D13 · Fiche élève, partie 2 et partie 3");
 
+  // Ajoutées le 26/12/2026 : chaque dossier du livre a ses 5 questions dans chaque série
+  q("2.2.4", "2.2-A", "Régime simplifié",
+    "Ludix Éveil a un chiffre d'affaires HT de 190 000 € et moins de 15 000 € de TVA par an. Quel est son régime de TVA ?",
+    ["Le réel simplifié", "Le réel normal", "Aucun : elle ne déclare pas la TVA", "Le réel normal un mois sur deux"],
+    "Régime simplifié : chiffre d'affaires HT de ventes entre 85 000 € et 840 000 €, et moins de 15 000 € de TVA par an.",
+    "D11 · Fiche élève, partie 4 « Les règles à connaître »");
+  q("2.2.4", "2.2-A", "CA12",
+    "Au régime simplifié, qu'est-ce que la CA12 ?",
+    ["La déclaration annuelle de TVA", "L'acompte de TVA de décembre", "La déclaration mensuelle de TVA", "Le compte des acomptes de TVA"],
+    "CA12 : déclaration annuelle de TVA du régime simplifié, faite en ligne. Elle compare la TVA due de l'année et les acomptes versés.",
+    "D11 · Fiche élève, partie 1 « Le vocabulaire »");
+  q("2.2.4", "2.2-A", "Acompte de juillet",
+    "La TVA nette due de 2025 était de 10 000 €. Quel est l'acompte de juillet 2026 ?",
+    ["5 500 €", "4 000 €", "5 000 €", "10 000 €"],
+    "Juillet : 55 % de la TVA nette due l'année précédente = 10 000 × 55 % = 5 500 €.",
+    "D11 · Dossier élève, ticket de sortie");
+  q("2.2.4", "2.2-A", "Dispense d'acomptes",
+    "Une entreprise au régime simplifié avait 800 € de TVA due l'an dernier. Quels acomptes paie-t-elle ?",
+    ["Aucun : elle est dispensée et paie tout avec la CA12", "Un seul, de 800 €, en juillet", "Deux : 440 € en juillet et 320 € en décembre", "Deux acomptes de 400 €"],
+    "Pas d'acompte si la TVA due l'année précédente est inférieure à 1 000 € : l'entreprise paie tout avec la CA12.",
+    "D11 · Fiche élève, partie 5 « Les pièges à éviter »");
+  q("2.2.4", "2.2-A", "Enregistrer un acompte",
+    "Sur quel compte enregistre-t-on un acompte de TVA payé par la banque ?",
+    ["44581, au débit", "44551, au débit", "44571, au crédit", "44581, au crédit"],
+    "Acompte : 44581 au débit, 512 Banque au crédit. Piège : l'enregistrer au compte 44551.",
+    "D11 · Fiche élève, partie 2 et partie 5 « Les pièges »");
+  q("2.2.6", "2.2-A", "Résultat",
+    "Produits : 500 000 €. Charges : 470 000 €. Quel est le résultat ?",
+    ["Un bénéfice de 30 000 €", "Une perte de 30 000 €", "Un bénéfice de 970 000 €", "Un bénéfice de 500 000 €"],
+    "Résultat = produits − charges = 500 000 − 470 000 = 30 000 € : positif, c'est un bénéfice.",
+    "D14 · Dossier élève, ticket de sortie");
+  q("2.2.6", "2.2-A", "Résultat financier",
+    "Ludix paie 1 200 € d'intérêts d'emprunt et n'a pas de produits financiers. Quel est son résultat financier ?",
+    ["−1 200 €", "1 200 €", "0 €", "−2 400 €"],
+    "Résultat financier = produits financiers − charges financières = 0 − 1 200 = −1 200 €.",
+    "D14 · Fiche élève, partie 1 « Le vocabulaire »");
+  q("2.2.6", "2.2-A", "Charge non décaissée",
+    "Une dotation aux amortissements fait-elle sortir de l'argent ?",
+    ["Non : elle constate une perte de valeur", "Oui : elle est payée au fournisseur du bien", "Oui : elle est versée à la banque chaque mois", "Non : elle fait entrer de l'argent"],
+    "La dotation constate la perte de valeur annuelle d'un bien durable. Aucun argent ne sort : c'est une charge non décaissée.",
+    "D14 · Fiche élève, partie 1 et dossier élève, ticket de sortie");
+  q("2.2.6", "2.2-A", "Dotation aux provisions",
+    "Un client en difficulté risque de ne pas payer 4 000 €. Que fait l'entreprise ?",
+    ["Une dotation aux provisions de 4 000 €", "Une dotation aux amortissements de 4 000 €", "Un emprunt à long terme de 4 000 €", "Une baisse du chiffre d'affaires de 4 000 €"],
+    "Dotation aux provisions : une perte probable, inscrite à l'avance.",
+    "D14 · Fiche élève, partie 1 « Le vocabulaire »");
+  q("2.2.6", "2.2-A", "Commenter",
+    "Le chiffre d'affaires de Ludix augmente de 4 % et son résultat net de 25 %. Que peut-on dire ?",
+    ["Ludix a mieux maîtrisé ses charges", "Ses charges ont augmenté plus vite que ses ventes", "Ludix est en perte cette année", "Ses ventes ont augmenté de 25 %"],
+    "L'activité progresse un peu, le bénéfice beaucoup plus : les charges ont augmenté moins vite que les ventes.",
+    "D14 · Fiche élève, partie 3 « L'exemple résolu »");
+
   // =====================================================================
-  // ACTIVITÉ 2.2 · SÉRIE B (30 questions)
+  // ACTIVITÉ 2.2 · SÉRIE B (40 questions)
   // =====================================================================
 
   // 2.2.1 · D7
@@ -491,24 +543,24 @@
     "D7 · Fiche élève, partie 4 (écritures du 31/01)");
   q("2.2.1", "2.2-B", "Pointage",
     "Pour pointer une opération, que faut-il vérifier ?",
-    ["Le montant, mais aussi la nature et le numéro (chèque, remise, virement)", "Seulement le montant", "Seulement la date", "Seulement le libellé"],
+    ["Le montant, mais aussi la nature et le numéro (chèque, remise, virement)", "Seulement le montant : deux opérations différentes n'ont jamais le même montant", "Seulement la date", "Seulement le libellé"],
     "Piège : pointer seulement sur le montant. Il faut aussi vérifier la nature et le numéro de l'opération.",
     "D7 · Fiche élève, partie 5 « Les pièges à éviter »");
   q("2.2.1", "2.2-B", "État de rapprochement",
     "À quoi sert un état de rapprochement ?",
-    ["À expliquer l'écart entre le compte 512 et le relevé de la banque", "À calculer la TVA du mois", "À prévoir la trésorerie des mois suivants", "À payer les fournisseurs"],
+    ["À expliquer l'écart entre le compte 512 et le relevé de la banque", "À calculer la TVA du mois", "À prévoir les encaissements et les décaissements des mois suivants", "À payer les fournisseurs"],
     "L'état de rapprochement est le tableau qui explique l'écart entre le compte 512 et le relevé de compte.",
     "D7 · Fiche élève, partie 1 « Le vocabulaire »");
 
   // 2.2.2 · D8
   q("2.2.2", "2.2-B", "Pénalités de retard",
     "Que risque Ludix si elle paie un fournisseur en retard ?",
-    ["Des pénalités pour chaque jour de retard et une indemnité de 40 € par facture", "Rien du tout", "Seulement une lettre de rappel", "La perte de la TVA déductible"],
+    ["Des pénalités pour chaque jour de retard et une indemnité de 40 € par facture", "Rien du tout", "Seulement une lettre de rappel : les pénalités n'existent pas entre professionnels", "La perte de la TVA déductible"],
     "En cas de retard, le fournisseur peut réclamer des pénalités de retard pour chaque jour de retard et une indemnité forfaitaire de 40 € par facture.",
     "D8 · Fiche élève, partie 4 « Ce que dit la loi »");
   q("2.2.2", "2.2-B", "Lettrage",
     "Qu'est-ce que le lettrage d'un compte fournisseur ?",
-    ["Relier par une même lettre une facture, ses avoirs et son règlement", "Écrire une lettre au fournisseur", "Classer les fournisseurs par ordre alphabétique", "Envoyer une lettre de relance"],
+    ["Relier par une même lettre une facture, ses avoirs et son règlement", "Écrire une lettre au fournisseur", "Classer les fournisseurs par ordre alphabétique dans la base de données", "Envoyer une lettre de relance"],
     "Lettrer, c'est relier par une même lettre une facture, ses avoirs et son règlement. Exemple : lettre A pour F-2027-052, l'avoir et le virement.",
     "D8 · Fiche élève, partie 1 et partie 5");
   q("2.2.2", "2.2-B", "Facture et avoir",
@@ -530,7 +582,7 @@
   // 2.2.3 · D9
   q("2.2.3", "2.2-B", "Billetage",
     "Qu'est-ce que le billetage ?",
-    ["Le comptage des billets et des pièces de la caisse", "L'impression des tickets de caisse", "Le dépôt des espèces à la banque", "La saisie des ventes dans le PGI"],
+    ["Le comptage des billets et des pièces de la caisse", "L'impression des tickets de caisse", "Le dépôt des espèces à la banque", "La saisie des ventes en espèces de la journée dans le PGI"],
     "Le billetage est le comptage des billets et des pièces ; on le compare au solde théorique de la caisse.",
     "D9 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.2.3", "2.2-B", "Écart de caisse",
@@ -540,7 +592,7 @@
     "D9 · Fiche élève, partie 1 et partie 5 « L'exemple résolu »");
   q("2.2.3", "2.2-B", "Écart de caisse",
     "Il manque 12 € dans la caisse. Que fais-tu ?",
-    ["Je cherche la pièce oubliée, puis je préviens Mme Morel", "Je comble l'écart avec mon argent", "Je modifie le solde théorique", "Je ne dis rien"],
+    ["Je cherche la pièce oubliée, puis je préviens Mme Morel", "Je comble l'écart avec mon argent, puis je préviens Mme Morel", "Je modifie le solde théorique", "Je ne dis rien"],
     "On ne comble jamais un écart avec son argent : on cherche la pièce oubliée (ici le ticket des piles), puis on prévient Mme Morel.",
     "D9 · Fiche élève, partie 5 et partie 6 « Les pièges »");
   q("2.2.3", "2.2-B", "Conservation des pièces",
@@ -562,7 +614,7 @@
     "D10 · Fiche élève, partie 2 « Les calculs »");
   q("2.2.4", "2.2-B", "CA3 du réel normal",
     "Au réel normal, quand Ludix dépose-t-elle sa CA3 ?",
-    ["Chaque mois, en ligne, entre le 15 et le 24 du mois suivant, avec le paiement", "Une fois par an, en mai", "Chaque trimestre, par courrier", "Deux fois par an, en juillet et en décembre"],
+    ["Chaque mois, en ligne, entre le 15 et le 24 du mois suivant, avec le paiement", "Une fois par an, en mai", "Chaque trimestre, par courrier", "Deux fois par an, en ligne, en juillet et en décembre, avec le paiement d'un acompte"],
     "Au réel normal, la CA3 se dépose chaque mois, en ligne, entre le 15 et le 24 du mois suivant, avec le paiement.",
     "D10 · Fiche élève, partie 5 « Les règles à connaître »");
   q("2.2.4", "2.2-B", "Report du crédit de TVA",
@@ -589,7 +641,7 @@
     "D12 · Fiche élève, partie 1 (Solutions) et partie 3");
   q("2.2.5", "2.2-B", "TVA à décaisser",
     "Dans le budget de trésorerie, quand inscrit-on la TVA à décaisser ?",
-    ["Le mois suivant : la TVA du mois précédent est payée ce mois-ci (CA3)", "Le mois de la vente", "En fin d'année", "On ne l'inscrit pas"],
+    ["Le mois suivant : la TVA du mois précédent est payée ce mois-ci (CA3)", "Le mois de la vente : la TVA se paie quand la facture est envoyée au client", "En fin d'année", "On ne l'inscrit pas"],
     "Piège : oublier la TVA à décaisser. La TVA du mois précédent est payée ce mois-ci, avec la CA3.",
     "D12 · Fiche élève, partie 5 « Les pièges à éviter »");
   q("2.2.5", "2.2-B", "Le bon mois",
@@ -604,7 +656,7 @@
     "D12 · Fiche élève, partie 1 et partie 3");
   q("2.2.5", "2.2-B", "Budget de trésorerie",
     "À quoi sert un budget de trésorerie ?",
-    ["À prévoir, mois par mois, l'argent qui entre et qui sort", "À calculer le bénéfice de l'année", "À enregistrer les factures d'achat", "À faire l'inventaire du stock"],
+    ["À prévoir, mois par mois, l'argent qui entre et qui sort", "À calculer le bénéfice de l'année : produits moins charges", "À enregistrer les factures d'achat", "À faire l'inventaire du stock"],
     "Le budget de trésorerie dit à l'avance si l'entreprise aura assez d'argent chaque mois.",
     "D12 · Fiche élève, partie 1 et partie 2");
 
@@ -635,6 +687,58 @@
     "Résultat ≠ trésorerie : les amortissements, les provisions et les clients pas encore payés expliquent la différence.",
     "D14 · Fiche élève, partie 2 et partie 5 « Les pièges »");
 
+  // Ajoutées le 26/12/2026 : chaque dossier du livre a ses 5 questions dans chaque série
+  q("2.2.4", "2.2-B", "TVA sur une vente TTC",
+    "Une vente de 2 400 € TTC à 20 % : quelle est la TVA collectée ?",
+    ["400 €", "480 €", "2 000 €", "240 €"],
+    "HT = 2 400 ÷ 1,20 = 2 000 € ; TVA = 2 400 − 2 000 = 400 €. Piège : multiplier le TTC par 20 %.",
+    "D10 · Dossier élève, ticket de sortie");
+  q("2.2.4", "2.2-B", "Écriture de liquidation",
+    "La TVA nette due de février est de 8 238 €. Où l'inscrit-on dans l'écriture de liquidation ?",
+    ["Au crédit du 44551 TVA à décaisser", "Au débit du 44571 TVA collectée", "Au crédit du 44566 TVA déductible", "Au débit du 512 Banque"],
+    "Liquidation : 44571 au débit ; 44566, 44562 et 44567 au crédit ; la TVA nette due va au crédit du 44551 TVA à décaisser.",
+    "D10 · Fiche élève, partie 4 « L'exemple résolu : la CA3 »");
+  q("2.2.4", "2.2-B", "Excédent de versement",
+    "Acomptes versés : 9 500 €. TVA nette due de l'année : 8 000 €. Que se passe-t-il ?",
+    ["Un excédent de versement de 1 500 € : rien à payer", "Un solde à payer de 1 500 € avec la CA12", "Un solde à payer de 8 000 € avec la CA12", "Une dispense d'acomptes pour l'année en cours"],
+    "9 500 − 8 000 = 1 500 € d'excédent de versement : rien à payer. Il est remboursé ou imputé sur les acomptes suivants.",
+    "D11 · Dossier élève, ticket de sortie");
+  q("2.2.4", "2.2-B", "Date de la CA12",
+    "Quand dépose-t-on la CA12 ?",
+    ["Au plus tard le 2e jour ouvré après le 1er mai de l'année suivante", "Chaque mois, en ligne, entre le 15 et le 24 du mois suivant, avec le paiement", "En juillet et en décembre, avec les acomptes", "Au plus tard le 31 décembre de l'année"],
+    "CA12 en ligne, au plus tard le 2e jour ouvré après le 1er mai de l'année suivante.",
+    "D11 · Fiche élève, partie 4 « Les règles à connaître »");
+  q("2.2.4", "2.2-B", "Base des acomptes",
+    "Sur quelle TVA calcule-t-on les acomptes de juillet et de décembre ?",
+    ["La TVA due de l'année précédente", "La TVA due de l'année en cours", "La TVA collectée depuis janvier", "La TVA déductible sur immobilisations"],
+    "Piège : calculer les acomptes sur la TVA de l'année en cours. On les calcule sur la TVA due de l'année précédente.",
+    "D11 · Fiche élève, partie 5 « Les pièges à éviter »");
+  q("2.2.6", "2.2-B", "Ressources stables",
+    "Capitaux propres : 140 200 €. Emprunt à long terme : 28 000 €. Quel est le total des ressources stables ?",
+    ["168 200 €", "140 200 €", "112 200 €", "28 000 €"],
+    "Ressources stables = capitaux propres + emprunts = 140 200 + 28 000 = 168 200 €. Piège : oublier l'emprunt.",
+    "D13 · Fiche élève, partie 1 et partie 5 « Les pièges »");
+  q("2.2.6", "2.2-B", "Actif immobilisé",
+    "Quelle valeur des machines prend-on pour calculer le fonds de roulement ?",
+    ["La valeur nette, après amortissements", "La valeur d'achat, sur la facture", "La valeur TTC, avec la TVA", "La valeur d'une machine neuve"],
+    "Piège : prendre la valeur d'achat des machines. On prend la valeur nette, après amortissements.",
+    "D13 · Fiche élève, partie 5 « Les pièges à éviter »");
+  q("2.2.6", "2.2-B", "Trésorerie négative",
+    "FR : 50 000 €. BFR : 60 000 €. Que peut-on dire ?",
+    ["Trésorerie de −10 000 € : le FR ne couvre pas le BFR", "Trésorerie de 10 000 € : l'entreprise est équilibrée", "Trésorerie de 110 000 € : l'entreprise est équilibrée", "Trésorerie de −10 000 € : le FR couvre le BFR"],
+    "Trésorerie = FR − BFR = 50 000 − 60 000 = −10 000 €. Le FR ne couvre pas le BFR : la banque finance le manque.",
+    "D13 · Dossier élève, ticket de sortie");
+  q("2.2.6", "2.2-B", "Besoin en fonds de roulement",
+    "Que contient le besoin en fonds de roulement ?",
+    ["Stocks + créances − dettes d'exploitation", "Stocks + créances + disponibilités", "Capitaux propres + emprunts", "Actif immobilisé − emprunts à long terme"],
+    "BFR = (stocks + créances) − dettes d'exploitation. Piège : y mettre les disponibilités.",
+    "D13 · Fiche élève, partie 4 « Les formules »");
+  q("2.2.6", "2.2-B", "Financer un investissement",
+    "Ludix paie comptant une machine de 24 000 €. Son FR était de 81 200 €. Que devient-il ?",
+    ["Il baisse à 57 200 €", "Il reste à 81 200 €", "Il monte à 105 200 €", "Il tombe à 0 €"],
+    "Payée comptant, la machine augmente l'actif immobilisé sans ressource stable en face : 81 200 − 24 000 = 57 200 €.",
+    "D13 · Fiche élève, partie 3 « L'exemple résolu »");
+
   // =====================================================================
   // ACTIVITÉ 2.3 · SÉRIE A (20 questions)
   // =====================================================================
@@ -652,12 +756,12 @@
     "D15 · Diaporama, diapo 6 « Échéance et préavis » · Dossier élève, Doc 2");
   q("2.3.1", "2.3-A", "Reconduction tacite",
     "Nous sommes le 12 avril 2027. La date limite de résiliation du copieur était le 28/02/2027. Peut-on arrêter le contrat au 31/05/2027 ?",
-    ["Non : la date limite est passée, le contrat est reconduit jusqu'au 31/05/2028", "Oui, il suffit d'envoyer un courriel", "Oui, avec une lettre recommandée", "Oui, en payant 40 € d'indemnité"],
+    ["Non : la date limite est passée, le contrat est reconduit jusqu'au 31/05/2028", "Oui, il suffit d'envoyer un courriel", "Oui, avec une lettre recommandée envoyée avant l'échéance, donc avant le 31/05/2027", "Oui, en payant 40 € d'indemnité"],
     "Pas de résiliation à temps : le contrat continue. Le copieur est reconduit pour un an, jusqu'au 31/05/2028.",
     "D15 · Diaporama, diapo 8 · Fiche professeur, corrigé Q3");
   q("2.3.1", "2.3-A", "Reconduction tacite",
     "Qu'est-ce que la reconduction tacite ?",
-    ["Sans résiliation à temps, le contrat continue tout seul", "Le contrat s'arrête automatiquement à l'échéance", "Le prestataire peut changer le prix sans prévenir", "Le contrat est renégocié chaque mois"],
+    ["Sans résiliation à temps, le contrat continue tout seul", "Le contrat s'arrête automatiquement à l'échéance", "Le prestataire peut changer le prix du contrat sans prévenir", "Le contrat est renégocié chaque mois"],
     "Reconduction tacite : sans résiliation à temps, le contrat continue tout seul, comme le prévoit le contrat.",
     "D15 · Fiche élève, partie 1 · Fiche professeur, quiz D16 (Q2)");
   q("2.3.1", "2.3-A", "Coût annuel",
@@ -672,17 +776,17 @@
     "D15 · Fiche professeur, corrigé Q2 et carte B2 du jeu");
   q("2.3.1", "2.3-A", "Activités support",
     "Que sont les activités support ?",
-    ["Les tâches qui permettent à l'entreprise de bien fonctionner : matériel, fournitures, locaux, outils numériques", "Les ventes aux clients", "La fabrication des jouets", "Le recrutement du personnel"],
+    ["Les tâches qui permettent à l'entreprise de bien fonctionner", "Les ventes aux clients", "Les tâches de fabrication des jouets, de la découpe à l'emballage", "Le recrutement du personnel"],
     "Les activités support permettent à l'entreprise de bien fonctionner (copieur, PGI, extincteurs…). Sans elles, Ludix s'arrête.",
     "D15 · Fiche élève, partie 1 · Diaporama, diapo 5");
   q("2.3.1", "2.3-A", "Préavis",
     "Qu'est-ce que le préavis d'un contrat ?",
-    ["Le délai pour prévenir le prestataire avant l'échéance, si on veut arrêter", "La date de fin de la période du contrat", "Le prix à payer pour résilier", "La durée totale du contrat"],
+    ["Le délai pour prévenir le prestataire avant l'échéance", "La date de fin de la période du contrat", "Le prix à payer pour résilier", "La durée totale du contrat, de la signature à la date d'échéance"],
     "Le préavis est le délai pour prévenir le prestataire avant l'échéance (3 mois pour le copieur, par exemple).",
     "D15 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.3.1", "2.3-A", "Agenda partagé",
     "Pourquoi programmer les alertes dans l'agenda partagé plutôt que dans le carnet de Mme Morel ?",
-    ["Toute l'équipe voit les dates : rien n'est oublié pendant une absence", "C'est obligatoire par la loi", "Le carnet coûte plus cher", "L'agenda partagé résilie le contrat automatiquement"],
+    ["Toute l'équipe voit les dates : rien n'est oublié pendant une absence", "C'est obligatoire par la loi", "Le carnet coûte plus cher", "L'agenda partagé résilie le contrat automatiquement à la bonne date, sans lettre"],
     "L'agenda partagé est visible par toute l'équipe : si une personne est absente, la date n'est pas oubliée.",
     "D15 · Diaporama, diapo 13 · Fiche professeur, corrigé Q6");
   q("2.3.1", "2.3-A", "Indicateurs du référentiel",
@@ -694,7 +798,7 @@
   // 2.3.2 · D16
   q("2.3.2", "2.3-A", "Note de service",
     "Qu'est-ce qu'une note de service ?",
-    ["Un écrit de la direction qui donne une consigne à appliquer", "Un écrit qui informe, sans consigne", "Un courriel personnel entre collègues", "Le compte rendu d'une réunion"],
+    ["Un écrit de la direction qui donne une consigne à appliquer", "Un écrit qui informe, sans consigne", "Un courriel personnel entre collègues", "Le compte rendu d'une réunion, envoyé à tous les participants"],
     "Phrase clé : « Une note de service donne une consigne ; une note d'information informe. » Elle est datée, numérotée et signée par la direction.",
     "D16 · Fiche élève, parties 1 et 4 · Fiche professeur, phrase clé 2");
   q("2.3.2", "2.3-A", "Note d'information",
@@ -704,12 +808,12 @@
     "D16 · Fiche élève, partie 1 · Dossier élève, travail à faire");
   q("2.3.2", "2.3-A", "Choisir le support",
     "Une information urgente concerne l'atelier, qui n'a pas d'ordinateur. Quel support choisir ?",
-    ["L'affichage à l'atelier et une annonce orale (réunion ou chef d'atelier)", "Un courriel à tout le personnel", "Le dossier partagé seulement", "Une visioconférence"],
+    ["L'affichage à l'atelier et une annonce orale (réunion ou chef d'atelier)", "Un courriel à tout le personnel, avec une demande d'accusé de réception obligatoire", "Le dossier partagé seulement", "Une visioconférence"],
     "L'atelier n'a pas d'ordinateur : un courriel ne serait pas lu. On affiche et on annonce à l'oral.",
     "D16 · Fiche professeur, corrigé du ticket de sortie · Fiche élève, partie 5");
   q("2.3.2", "2.3-A", "Donnée de santé",
     "Théo est en arrêt maladie après une opération du genou. Inès le remplace. Que diffuse-t-on à l'atelier ?",
-    ["L'absence de Théo et son remplacement par Inès, sans le motif", "Le motif médical de l'arrêt", "La date de l'opération et l'hôpital", "Rien du tout, même pas l'absence"],
+    ["L'absence de Théo et son remplacement par Inès, sans le motif", "Le motif médical de l'arrêt", "La date de l'opération, l'hôpital et la durée prévue de l'arrêt", "Rien du tout, même pas l'absence"],
     "Le motif médical est une donnée de santé : on ne le diffuse pas. On dit seulement l'absence et le remplacement.",
     "D16 · Fiche professeur, corrigé Q2 (I4) · Fiche élève, partie 5");
   q("2.3.2", "2.3-A", "Nommer un fichier",
@@ -719,12 +823,12 @@
     "D16 · Dossier élève, Doc 3 · Fiche élève, partie 5");
   q("2.3.2", "2.3-A", "Destinataires",
     "Qui sont les destinataires d'une information interne ?",
-    ["Les personnes qui ont besoin de l'information, et seulement elles", "Tout le personnel, toujours", "Seulement la direction", "Les clients et les fournisseurs"],
+    ["Les personnes qui ont besoin de l'information, et seulement elles", "Tout le personnel, toujours : une information interne est pour tous", "Seulement la direction", "Les clients et les fournisseurs"],
     "On vise les destinataires utiles : envoyer tout à tout le monde est un piège (trop de messages, informations confidentielles).",
     "D16 · Fiche élève, partie 1 et partie 5");
   q("2.3.2", "2.3-A", "Pourquoi pas un courriel à tous",
     "Pourquoi ne pas envoyer toutes les informations par courriel à tout le personnel de Ludix ?",
-    ["Les 8 salariés de l'atelier n'ont pas d'ordinateur, et chacun ne doit recevoir que ce qui le concerne", "Parce que le courriel est interdit en entreprise", "Parce que le courriel coûte cher", "Parce que la direction ne lit pas ses courriels"],
+    ["L'atelier n'a pas d'ordinateur, et chacun reçoit seulement ce qui le concerne", "Parce que le courriel est interdit en entreprise", "Parce que le courriel coûte cher", "Parce que la direction ne lit pas ses courriels et préfère toujours les réunions"],
     "Les salariés de l'atelier ne liraient pas le courriel. Et chacun ne doit recevoir que ce qui le concerne : trop de messages, on ne lit plus rien, et certaines informations sont confidentielles.",
     "D16 · Fiche professeur, corrigé Q1");
   q("2.3.2", "2.3-A", "Agenda partagé",
@@ -739,7 +843,7 @@
     "D16 · Dossier élève, exercice (situation b) · Fiche professeur, corrigé de l'exercice");
   q("2.3.2", "2.3-A", "Méthode",
     "Avant de diffuser une information, quelle est la première question à se poser ?",
-    ["Qui a besoin de l'information (et qui ne doit pas l'avoir) ?", "Quelle police utiliser ?", "Combien de pages écrire ?", "Quel est le prix du support ?"],
+    ["Qui a besoin de l'information (et qui ne doit pas l'avoir) ?", "Quelle police utiliser ?", "Combien de pages écrire, et avec quelle mise en page ou quelles couleurs ?", "Quel est le prix du support ?"],
     "La méthode en 4 questions : qui a besoin de l'information ? quand ? comment la verront-ils ? où la classer ?",
     "D16 · Fiche élève, partie 2 « La méthode en 4 questions »");
 
@@ -760,7 +864,7 @@
     "D15 · Dossier élève, Doc 3 · Fiche professeur, carte A1");
   q("2.3.1", "2.3-B", "Changer de contrat",
     "Comment passer du contrat Essentiel (échéance 31/12/2027, préavis 1 mois) au contrat Sérénité sans payer en double ?",
-    ["Résilier l'Essentiel par lettre recommandée avant le 30/11/2027, et démarrer Sérénité le 01/01/2028", "Signer Sérénité tout de suite et garder l'Essentiel", "Arrêter l'Essentiel demain sans prévenir", "Attendre le 31/12/2027 pour résilier"],
+    ["Résilier l'Essentiel avant le 30/11/2027, et démarrer Sérénité le 01/01/2028", "Signer Sérénité tout de suite et garder l'Essentiel", "Arrêter l'Essentiel demain sans prévenir", "Attendre le 31/12/2027 pour résilier l'Essentiel, et démarrer Sérénité le 01/01/2028"],
     "Résilier avant la date limite (30/11/2027) par lettre recommandée ; l'Essentiel finit le 31/12/2027 ; Sérénité démarre le 01/01/2028.",
     "D15 · Diaporama, diapo 12 · Fiche professeur, corrigé Q5");
   q("2.3.1", "2.3-B", "Coût total",
@@ -775,17 +879,17 @@
     "D15 · Fiche élève, partie 4 « Les règles à connaître »");
   q("2.3.1", "2.3-B", "Consommables compris",
     "Il n'y a plus de toner couleur pour le copieur. Le contrat Bureautix prévoit « toner compris ». Que fais-tu ?",
-    ["Je commande le toner auprès de Bureautix, sans rien payer en plus", "Je l'achète au magasin d'à côté", "Je résilie le contrat", "J'attends la prochaine visite de maintenance"],
+    ["Je commande le toner auprès de Bureautix, sans rien payer en plus", "Je l'achète au magasin d'à côté", "Je résilie le contrat", "J'attends la prochaine visite de maintenance, même si elle est dans un mois"],
     "Le toner est compris dans le contrat Bureautix : on le commande auprès d'eux, sans payer en plus.",
     "D15 · Dossier élève, Doc 2 · Fiche professeur, carte B3");
   q("2.3.1", "2.3-B", "Ressources partagées",
     "Un intérimaire veut emprunter la clé du local à bois pour le week-end. Que fais-tu ?",
-    ["Je la prête seulement avec l'accord du responsable, et je la note au registre des prêts", "Je la lui donne, il travaille chez Ludix", "Je refuse toujours", "Je lui fais une copie de la clé"],
+    ["Je demande l'accord du responsable et je la note au registre des prêts", "Je la lui donne tout de suite : il travaille chez Ludix, c'est une personne connue", "Je refuse toujours", "Je lui fais une copie de la clé"],
     "Seulement avec l'accord du responsable, et en notant au registre des prêts : nom, date, heure de sortie et de retour, signature.",
     "D15 · Fiche professeur, corrigé du jeu, carte A3");
   q("2.3.1", "2.3-B", "Registre des prêts",
     "Le registre des prêts de clés contient les noms des salariés. Peut-on l'afficher dans le couloir ?",
-    ["Non : il contient des données personnelles, on le range dans un espace réservé", "Oui, pour que tout le monde sache qui a les clés", "Oui, si les noms sont écrits en petit", "Oui, mais seulement le week-end"],
+    ["Non : il contient des données personnelles, on le range dans un espace réservé", "Oui, pour que tout le monde sache qui a les clés et à quelle date elles reviennent", "Oui, si les noms sont écrits en petit", "Oui, mais seulement le week-end"],
     "Le registre contient des données personnelles : on n'y note que ce qui est utile et on le range dans un espace réservé (classeur ou dossier à accès limité).",
     "D15 · Fiche professeur, corrigé de la question bonus");
   q("2.3.1", "2.3-B", "Contrat à durée déterminée",
@@ -807,7 +911,7 @@
     "D16 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.3.2", "2.3-B", "Sauvegarde",
     "Qu'est-ce qu'une sauvegarde ?",
-    ["Une copie de sécurité, pour ne rien perdre", "Un document mis à la corbeille", "Une note de service archivée", "Un droit d'accès en lecture"],
+    ["Une copie de sécurité, pour ne rien perdre", "Un document mis à la corbeille", "Une note de service archivée à la fin de l'année", "Un droit d'accès en lecture"],
     "La sauvegarde est une copie de sécurité : le dossier partagé de Ludix est sauvegardé chaque nuit.",
     "D16 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.3.2", "2.3-B", "Donnée sensible",
@@ -817,22 +921,22 @@
     "D16 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.3.2", "2.3-B", "Une seule version à jour",
     "Où garde-t-on la version à jour d'un document de travail ?",
-    ["À un seul endroit : le dossier partagé, avec des droits d'accès", "Une copie sur le bureau de chaque salarié", "Dans la messagerie de chacun", "Sur une clé USB"],
+    ["À un seul endroit : le dossier partagé, avec des droits d'accès", "Une copie sur l'ordinateur de chaque salarié, pour gagner du temps", "Dans la messagerie de chacun", "Sur une clé USB"],
     "Un seul endroit pour la version à jour : le dossier partagé, avec des droits d'accès.",
     "D16 · Fiche élève, partie 4 « Les règles à connaître »");
   q("2.3.2", "2.3-B", "Contenu d'une note",
     "Que doit dire une note de service complète ?",
-    ["Qui ? quoi ? quand ? où ? comment ? à qui s'adresser ?", "Seulement l'objet", "Seulement la date", "Le motif des absences"],
+    ["Qui ? quoi ? quand ? où ? comment ? à qui s'adresser ?", "Seulement l'objet", "Seulement la date", "Le motif des absences et le nom de tous les salariés concernés"],
     "Pour écrire, on vérifie : qui ? quoi ? quand ? où ? comment ? à qui s'adresser ? Oublier la date, le lieu ou le contact est un piège.",
     "D16 · Fiche élève, partie 2 et partie 5");
   q("2.3.2", "2.3-B", "Données personnelles",
     "Un collègue propose d'afficher au panneau, visible des clients, la liste des salariés d'astreinte avec leur portable personnel et leur adresse. Qu'en penses-tu ?",
-    ["Non : ces données personnelles ne vont qu'à ceux qui en ont besoin ; on affiche le téléphone d'astreinte", "Oui, c'est pratique pour tout le monde", "Oui, mais seulement le portable", "Oui, si les clients ne regardent pas"],
+    ["Non : ces données personnelles ne vont qu'à ceux qui en ont besoin", "Oui, c'est pratique pour tout le monde", "Oui, mais seulement le portable", "Oui, si on demande aux clients de ne pas regarder cette partie du panneau"],
     "Phrase clé : « Une donnée personnelle ne va qu'à ceux qui en ont besoin. » Il existe un téléphone d'astreinte : c'est lui qu'on diffuse.",
     "D16 · Dossier élève, jeu (carte C) · Fiche professeur, phrase clé 3");
   q("2.3.2", "2.3-B", "Espace collaboratif",
     "Qu'est-ce qu'un espace collaboratif ?",
-    ["Un espace numérique commun : dossier partagé, agenda partagé, messagerie, visioconférence", "Le bureau de la direction", "La salle de pause", "Le panneau d'affichage de l'atelier"],
+    ["Un espace numérique commun : dossier, agenda, messagerie, visioconférence", "Le bureau de la direction", "La salle de pause", "Le panneau d'affichage de l'atelier, où chacun peut laisser un mot à l'équipe"],
     "Un espace collaboratif est un espace numérique commun, comme « Ludix-Commun ».",
     "D16 · Fiche élève, partie 1 « Le vocabulaire »");
   q("2.3.2", "2.3-B", "Consigne de sécurité",

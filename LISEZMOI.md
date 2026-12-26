@@ -8,38 +8,47 @@ Elle n'utilise **aucune IA**. Les résultats des élèves **restent sur leur app
 
 ## Ce qu'il y a dedans
 
-| Série | Questions | Compétences |
-|---|---|---|
-| Activité 2.1 · Séries A et B | 25 chacune | 2.1.1 à 2.1.5 (5 questions par compétence) |
-| Activité 2.2 · Séries A et B | 30 chacune | 2.2.1 à 2.2.6 (5 questions par compétence) |
-| Activité 2.3 · Séries A et B | 20 chacune | 2.3.1 et 2.3.2 (10 questions par compétence) |
-| Entraînement bac | 20 | Tirage au hasard dans toutes les séries, nouveau à chaque fois |
+L'appli suit **l'ordre du livre** : l'activité, puis ses dossiers (les chapitres). Toutes les questions sont rangées dans leur dossier.
 
-Au total, 150 questions, **toutes en ligne**. Chacune donne sa compétence, la bonne réponse, une explication et sa **source** dans vos cours (fiche élève, dossier élève, diaporama, fiche professeur ou référentiel).
+| Activité | Dossiers |
+|---|---|
+| 2.1 | 1 à 6 |
+| 2.2 | 7 à 14 |
+| 2.3 | 15 et 16 |
 
-**Validation d'une compétence** : l'élève doit obtenir **au moins 80 %** sur les questions de cette compétence dans **deux séries différentes** (A et B).
-L'entraînement bac ne compte pas pour la validation, mais ses erreurs s'ajoutent à la liste « À revoir ».
+Dans chaque dossier, l'élève trouve (le Dossier 2 a seulement les QCM en entreprise) :
 
-## S'entraîner à un thème
+- **Les questions du cours**, en deux séries A et B : 5 questions par série (10 pour les dossiers 15 et 16). Au total, 170 questions ;
+- **10 QCM en entreprise**, de 10 questions chacun : 1 600 questions au total. Chaque QCM se passe dans une entreprise fictive, dont la situation est affichée au-dessus des questions.
+- **Des exercices à compléter**, plus longs que les QCM : l'élève remplit lui-même un document (fiche de stock, rapprochement bancaire, CA3, budget…). Il y en a 10 dans chacun des 16 dossiers, soit 160 exercices : 3 faciles avec la méthode affichée, 4 moyens avec un coup de pouce, 3 de niveau bac sans aide.
 
-Le bouton **« S'entraîner à un thème »** (accueil, ou onglet **Thèmes** en bas) permet à l'élève de choisir une compétence et de la travailler à fond :
+Les entreprises et les chiffres sont **inventés**, mais les méthodes, les calculs et les règles viennent **de vos cours**. Chaque question donne la bonne réponse, une explication et sa **source**.
 
-- **13 thèmes** (2.1.1 à 2.3.2), **10 QCM par thème**, **10 questions par QCM** : **1 300 questions** en tout ;
-- chaque QCM se passe dans **une entreprise fictive** (Vélos Rivière, Biscuiterie Lacombe, Garage Montel…). La situation et ses données sont affichées au-dessus de chaque question ;
-- les entreprises et les chiffres sont **inventés**, mais les méthodes, les calculs et les règles viennent **de vos cours**. Chaque question cite sa source ;
-- ces QCM servent à **s'entraîner** : ils **ne comptent pas** pour valider les compétences (seules les séries A et B comptent). Les erreurs s'ajoutent à « À revoir ».
+**Validation d'un dossier** : l'élève doit obtenir **au moins 80 %** à la série A **et** à la série B du dossier.
+Les QCM en entreprise, les exercices et l'entraînement bac (20 questions au hasard) ne comptent pas pour la validation, mais leurs erreurs s'ajoutent à la liste « À revoir ».
+
+**Pour ne pas se perdre** :
+
+- L'accueil propose la suite : reprendre un travail commencé, sinon la prochaine série, le prochain QCM ou le prochain exercice.
+- Un QCM ou un exercice quitté en cours est gardé sur l'appareil : l'élève reprend au même endroit.
+- « Refaire mes erreurs » (accueil et onglet « À revoir ») repose les questions ratées, 20 au plus à la fois. Une question réussie sort de la liste. Cela ne compte pas pour valider un dossier.
+- Pendant un exercice, le bouton « Revoir les documents » les affiche par-dessus la page (sur ordinateur, ils restent à côté).
+- La notion d'une question s'affiche après la réponse, car son nom donnait parfois la solution.
+
+**Score d'un exercice** : c'est celui de la première vérification. L'élève peut ensuite corriger ses cases rouges, vérifier à nouveau, puis voir le corrigé. S'il se trompe dans un calcul mais calcule bien la suite à partir de son résultat, la suite compte comme juste (« ✔ report »). S'il quitte, ses réponses sont gardées sur son appareil.
 
 **Choix de contenu** :
 
-- La valorisation des stocks (CMUP, PEPS) n'est pas incluse, car le Dossier 2 manque.
+- Le Dossier 2 (coût d'achat, CMUP, PEPS) suit votre diaporama en ligne « Combien vaut notre stock ? ». Le dossier du livre « Organiser et suivre un projet » n'est pas dans l'appli, car son cours manque.
+- Des exercices des Dossiers 1, 2, 7 et 8 s'inspirent de la forme des ateliers du CERPEG (https://j4.cerpeg.fr) : fiches de stock, rapprochement bancaire, lettrage. Les énoncés sont nouveaux ; les autres exercices viennent de vos cours. Le « stock théorique » du CERPEG (stock réel + commandes attendues − ventes à livrer) n'est pas utilisé : il n'est pas dans votre cours.
 - La TVA au réel simplifié (CA12, acomptes) suit votre cours D11, comme vous l'avez demandé.
 
 ## Relire les questions, avec des collègues
 
-Toutes les questions sont publiées (séries A et B, et QCM par thème). La relecture se fait au fur et à mesure, avant le 4 janvier.
+Toutes les questions sont publiées (questions du cours et QCM en entreprise). La relecture se fait au fur et à mesure, avant le 4 janvier.
 
 1. Ouvrez `prof/index.html` (double-clic), sur votre Mac.
-2. Choisissez dans le menu **Questions** les séries A et B, ou un thème, ou un seul QCM (sa situation s'affiche au-dessus de ses questions). Pour chaque question, choisissez :
+2. Choisissez dans le menu **Questions** un dossier entier, ses questions du cours, ou un seul QCM en entreprise (sa situation s'affiche au-dessus de ses questions). Pour chaque question, choisissez :
    - **Relue, OK** : la question est juste ;
    - **À corriger** + une remarque : elle reste visible en attendant la correction ;
    - **Retirer** : elle est cachée aux élèves dès la prochaine mise à jour.
@@ -51,9 +60,10 @@ Si un collègue relit sur son propre ordinateur, il fait la même chose et vous 
 
 ## Les fichiers
 
-- `index.html`, `app.js`, `style.css` : l'appli élève.
-- `data/questions.js` : les séries A et B. `data/themes.js` : les QCM par thème. `data/referentiel.js` : les compétences.
-- `outils/qcm_themes/` : le programme qui fabrique `data/themes.js` (un fichier par thème). Les calculs y sont faits et vérifiés automatiquement. Pour corriger une question de thème, c'est ce programme qu'on modifie, puis on relance `python3 outils/qcm_themes/construire.py` : les statuts et remarques de relecture déjà enregistrés sont conservés.
+- `index.html`, `app.js`, `exercices.js`, `style.css` : l'appli élève.
+- `data/questions.js` : les séries A et B. `data/themes.js` : les QCM en entreprise. `data/exercices.js` : les exercices à compléter. `data/referentiel.js` : les activités et les dossiers.
+- `outils/qcm_themes/` : le programme qui fabrique `data/themes.js` (un fichier par dossier). Les calculs y sont faits et vérifiés automatiquement. Pour corriger une question d'entreprise, c'est ce programme qu'on modifie, puis on relance `python3 outils/qcm_themes/construire.py` : les statuts et remarques de relecture déjà enregistrés sont conservés.
+- `outils/exercices/` : le programme qui fabrique `data/exercices.js`, sur le même principe (`python3 outils/exercices/construire.py`).
 - `prof/` : la page de relecture. Elle reste sur votre Mac, **elle n'est pas en ligne**.
 - `manifest.webmanifest`, `sw.js`, `icons/` : l'installation et le fonctionnement hors ligne.
 

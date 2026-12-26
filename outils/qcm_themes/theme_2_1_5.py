@@ -143,8 +143,8 @@ def cas():
         if tenu:
             bonne = (f"Oui : livraison le {bon_fin}, " +
                      ("pile à la date limite" if date_fin == limite else f"avant la date limite du {fr(limite)}"))
-            faux = [f"Non : la livraison aura lieu après le {fr(limite)}", "Impossible à savoir sans les week-ends",
-                    f"Oui, mais seulement si on travaille le samedi"]
+            faux = [f"Non : livraison le {fr(jours[fin['G'] + max(avance, 0) + 1])}, après la date limite du {fr(limite)}",
+                    "Impossible à savoir : le planning ne compte pas les week-ends", "Oui, mais seulement si on travaille le samedi"]
         else:
             bonne = f"Non : livraison le {bon_fin}, après la date limite du {fr(limite)}"
             faux = [f"Oui : livraison avant le {fr(limite)}", "Oui, de justesse, car le samedi compte",
@@ -218,17 +218,17 @@ def cas():
                    S_PIEGES)
         q_version = Q("Diffuser le planning",
                       f"{resp} veut diffuser le planning actualisé. Que doit-il comporter ?",
-                      "Une date et un numéro de version, par exemple « Version 2 du " + fr(debut).split(" ", 1)[1] + " 2027 »",
-                      ["Seulement le nom de l'entreprise", "La liste des absences avec leurs motifs",
-                       "Rien de plus : tout le monde sait que c'est le dernier"],
+                      "Une date et un numéro de version (« Version 2 du " + fr(debut).split(" ", 1)[1] + " »)",
+                      ["Seulement le nom de l'entreprise et celui de la personne qui l'a préparé", "La liste des absences avec leurs motifs",
+                       "Rien de plus : tout le monde sait que c'est le dernier planning envoyé"],
                       "Un planning diffusé a une date et une version : chacun sait quelle version est la bonne. "
                       "On le diffuse aux personnes concernées, dans l'agenda ou l'espace partagé.",
                       S_ACTU)
         q_10h = Q("Solution légale",
                   f"Pour rattraper un retard, un collègue propose de faire travailler {absent} 12 heures par jour. Qu'en penses-tu ?",
-                  "Impossible : la durée maximale est de 10 heures de travail par jour ; je propose un remplaçant",
-                  ["Bonne idée, si le salarié est d'accord", "Bonne idée, mais seulement le samedi",
-                   "Bonne idée : la loi ne fixe pas de limite"],
+                  "Impossible : 10 heures par jour au maximum",
+                  ["Possible, si le salarié est d'accord et mieux payé", "Possible, mais seulement le samedi",
+                   "Possible : la loi ne fixe pas de durée maximale"],
                   "La solution proposée doit être possible et légale : 10 heures de travail par jour au maximum. "
                   "Exemple du cours : un autre salarié remplace l'absent.",
                   S_PIEGES)
@@ -243,22 +243,22 @@ def cas():
                     S_PIEGES)
         q_ant = Q("Tâche antérieure",
                   f"Pourquoi la tâche C ({taches[2].lower()}) ne peut-elle pas commencer le {fr(debut)} ?",
-                  f"Parce que A ({taches[0].lower()}) est sa tâche antérieure : il faut attendre qu'elle soit finie",
-                  ["Parce que le lundi n'est pas un jour ouvré", "Parce que C est une tâche critique",
-                   "Elle peut commencer le premier jour avec A et B"],
+                  f"Il faut d'abord finir A ({taches[0].lower()}), sa tâche antérieure",
+                  ["Le lundi n'est pas un jour ouvré : elle commence le mardi", "C est une tâche critique : elle commence toujours en dernier",
+                   "C'est une erreur : elle peut commencer le premier jour, avec A et B"],
                   "Tâche antérieure : tâche à finir avant qu'une autre commence. On place au jour 1 seulement les tâches sans tâche antérieure.",
                   S_GANTT)
         q_gantt = Q("Diagramme de Gantt",
                     "Comment se présente un diagramme de Gantt ?",
                     "Les tâches en lignes, les jours en colonnes, une barre par tâche",
-                    ["Les jours en lignes et les salariés en colonnes, sans barre", "Un graphique en secteurs des coûts",
-                     "Une liste des tâches par ordre alphabétique"],
+                    ["Les jours en lignes et les salariés en colonnes, sans barre", "Un graphique en secteurs, avec une part pour le coût de chaque tâche",
+                     "Une liste des tâches classées par ordre alphabétique"],
                     "Diagramme de Gantt : tableau avec les tâches en lignes, les jours en colonnes et une barre par tâche.",
                     S_VOCA)
         q_agenda = Q("Agenda partagé",
-                     f"Pourquoi {resp} met-il le planning dans l'agenda partagé ?",
+                     "Pourquoi mettre le planning dans l'agenda partagé ?",
                      "Pour que chacun voie le même planning à jour",
-                     ["Pour le garder secret", "Pour ne plus avoir à l'actualiser", "Pour remplacer le diagramme de Gantt"],
+                     ["Pour que seul le responsable puisse le consulter", "Pour ne plus avoir à l'actualiser", "Pour remplacer le diagramme de Gantt"],
                      "Agenda partagé : outil en ligne, chacun voit le même planning à jour.", S_VOCA)
         pool = [q_rgpd, q_version, q_10h, q_ouvre, q_ant, q_gantt, q_agenda]
         extras = choisir_extras(pool, i, 3)

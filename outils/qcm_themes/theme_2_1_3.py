@@ -111,9 +111,10 @@ def cas():
                   S_ANOM)
         q_garder = Q("Doublon",
                      f"Que fais-tu du doublon F005 ?",
-                     f"Je garde {orig['code']} et j'archive F005 : il devient inactif sans perdre l'historique",
-                     [f"Je supprime définitivement {orig['code']} et F005", "Je laisse les deux lignes : ce n'est pas grave",
-                      f"J'efface {orig['code']} et je garde F005"],
+                     f"Je garde {orig['code']} et j'archive F005 (inactif, historique gardé)",
+                     [f"Je supprime définitivement {orig['code']} et F005 pour repartir de zéro",
+                      "Je laisse les deux lignes : les deux codes peuvent servir",
+                      f"J'efface {orig['code']} et je garde F005, la ligne la plus récente"],
                      "On n'efface pas un fournisseur qui a un historique de factures : on l'archive (inactif, sans effacer).",
                      S_ANOM)
         q_vide = Q("Champ vide",
@@ -127,9 +128,10 @@ def cas():
         q_fmt = Q("Erreur de format",
                   "Quelle erreur de format trouves-tu dans le fichier ?",
                   bonne_fmt,
-                  distincts(bonne_fmt, [f"{c} : délai de livraison trop long" for c in codes[:4] if c != fmt["code"]][:1]
-                            + [f"{lignes[(i_fmt + 1) % 4]['code']} : nom du contact en majuscules",
-                               "F005 : code postal à 6 chiffres", "Aucune erreur de format"]),
+                  distincts(bonne_fmt, [f"{l['code']} : délai de livraison trop long ({l['delai']} jours)" for l in lignes[:4]
+                                        if l["code"] != fmt["code"]][:1]
+                            + [f"{lignes[(i_fmt + 1) % 4]['code']} : contact sans prénom ({lignes[(i_fmt + 1) % 4]['contact']})",
+                               "Aucune : toutes les données ont la bonne forme", "F005 : code postal à 6 chiffres"]),
                   "Erreur de format : la donnée n'a pas la bonne forme (code postal à 4 chiffres, courriel sans @). "
                   "On corrige après vérification auprès du fournisseur.",
                   S_ANOM)
@@ -140,19 +142,19 @@ def cas():
                       f"{maj['rs']} ({maj['code']}) envoie un courrier signé : son délai de livraison passe de {anc} à {nouv} jours à partir du {date_effet}. "
                       "Quelle ligne écris-tu dans le journal des mises à jour ?",
                       jl,
-                      [f"{date_jour} · {maj['code']} · Délai · {nouv} jours",
-                       f"{date_jour} · {maj['rs']} · Délai modifié",
-                       f"{maj['code']} · Délai · {nouv} → {anc} · courrier signé de {maj['contact']}"],
+                      [f"{date_jour} · {maj['code']} · Délai · {nouv} jours · courrier signé de {maj['contact']}",
+                       f"{date_jour} · {maj['rs']} · Délai modifié · {anc} → {nouv} jours",
+                       f"{date_jour} · {maj['code']} · Délai · {nouv} → {anc} · courrier signé de {maj['contact']}"],
                       "Une ligne de journal : date, code, champ, ancienne valeur, nouvelle valeur, source.",
                       S_METH)
         rib = lignes[next(k % 4 for k in range(i_maj + 2, i_maj + 6) if k % 4 != i_vide)]
         q_rib = Q("Fraude au changement de RIB",
                   f"Un courriel signé « {rib['rs']} » arrive d'une adresse en « .co » au lieu de « .fr ». Il demande de payer d'urgence une facture "
                   "sur un nouveau compte bancaire et précise de ne pas appeler. Que fais-tu ?",
-                  f"Je ne modifie rien, j'appelle {rib['rs']} au numéro déjà enregistré ({rib['tel']}) et je préviens {resp}",
-                  ["Je modifie le RIB tout de suite pour ne pas retarder le paiement",
-                   "Je réponds au courriel pour demander confirmation",
-                   "J'appelle le numéro indiqué dans le courriel"],
+                  f"Je ne modifie rien ; j'appelle le numéro déjà enregistré et je préviens {resp}",
+                  ["Je modifie le RIB tout de suite pour ne pas retarder le paiement de la facture",
+                   "Je réponds au courriel pour demander une confirmation écrite du nouveau RIB",
+                   "J'appelle le numéro indiqué dans le courriel pour vérifier la demande"],
                   "Signes de fraude : urgence, adresse d'expéditeur bizarre, interdiction d'appeler. Le réflexe : appeler au numéro qu'on a déjà, "
                   "bloquer le paiement et prévenir sa responsable.",
                   S_JEU)
@@ -160,14 +162,15 @@ def cas():
         # pool
         vocab = [
             ("Enregistrement", f"Chez {nom}, dans la table « Fournisseurs », comment appelle-t-on la ligne {lignes[1]['code']} ?",
-             "Un enregistrement", ["Un champ", "Une table", "Un identifiant"],
+             "Un enregistrement", ["Un champ", "Une table", "Un identifiant unique"],
              "Enregistrement : une ligne de la table. Champ : une colonne. Identifiant : le code unique."),
             ("Champ", f"Chez {nom}, dans le fichier fournisseurs, comment appelle-t-on la colonne « Téléphone » ?",
              "Un champ", ["Un enregistrement", "Un doublon", "Un identifiant"],
              "Champ : une colonne de la table, un type d'information (téléphone, courriel, délai)."),
             ("Identifiant", f"Chez {nom}, à quoi sert le code {lignes[2]['code']} ?",
-             "C'est l'identifiant : un code unique qui distingue chaque fournisseur",
-             ["C'est le numéro de téléphone du fournisseur", "C'est le délai de livraison", "C'est le numéro de la facture"],
+             "L'identifiant : un code unique qui distingue chaque fournisseur",
+             ["Le numéro de téléphone abrégé du fournisseur dans le PGI", "Le numéro de la dernière facture reçue de ce fournisseur",
+              "Le délai de livraison du fournisseur, en jours"],
              "Identifiant : code unique ; il évite de confondre deux fournisseurs et de créer des doublons."),
         ]
         v = vocab[i % 3]
@@ -175,33 +178,37 @@ def cas():
         q_code = Q("Rechercher par code",
                    f"Avant de modifier la fiche de {lignes[3]['rs']}, comment la cherches-tu dans le PGI ?",
                    f"Par son code ({lignes[3]['code']}), pour ne pas créer de doublon",
-                   ["Par son nom, c'est plus rapide", "Je crée une nouvelle fiche, c'est plus simple",
-                    "Par le nom du contact"],
+                   ["Par son nom, c'est plus rapide et plus facile à retenir", "Je crée une nouvelle fiche à jour, c'est plus simple",
+                    f"Par le nom du contact ({lignes[3]['contact']}), qu'on connaît bien"],
                    "Je cherche l'enregistrement par son code, pas par son nom, pour ne pas créer de doublon.", S_METH)
         q_source = Q("Source fiable",
                      f"Un message demande de changer l'adresse de {lignes[0]['rs']}. Avant de modifier, que vérifies-tu ?",
-                     "Que l'information vient d'une source fiable (courrier signé, coordonnées déjà connues)",
-                     ["Que le message est poli", "Que le message est arrivé avant midi", "Rien : on modifie dès qu'on reçoit un message"],
+                     "Qu'elle vient d'une source fiable : courrier signé, contact déjà connu",
+                     ["Que le message est poli et contient une formule de politesse",
+                      "Que le message est arrivé avant midi, pour le traiter le jour même",
+                      "Rien : on modifie dès qu'on reçoit un message du fournisseur"],
                      "Étape 1 de la méthode : vérifier que l'information vient d'une source fiable.", S_METH)
         q_rgpd = Q("Données personnelles",
                    f"Le nom et le téléphone de {lignes[1]['contact']}, contact chez {lignes[1]['rs']}, sont-ils des données personnelles ?",
-                   "Oui : on ne garde que celles qui sont nécessaires, exactes et à jour (RGPD)",
+                   "Oui : on ne garde que les données nécessaires, exactes et à jour",
                    ["Non : ce sont des données de l'entreprise, on peut tout garder",
-                    "Oui : il faut donc les publier sur le site",
-                    "Non : seul le RIB est une donnée personnelle"],
+                    "Oui : il faut donc les publier sur le site pour que les clients les trouvent",
+                    "Non : seul le RIB du fournisseur est une donnée personnelle à protéger"],
                    "Les noms, téléphones et courriels des contacts sont des données personnelles, protégées par le RGPD.", S_RGPD)
         q_mdp = Q("Sécurité de la base",
                   f"Un collègue absent te demande ton mot de passe du PGI pour modifier une fiche à ta place. Que réponds-tu ?",
-                  "Non : seules les personnes autorisées modifient la base, et on ne partage pas son mot de passe",
-                  ["Oui, si c'est un collègue de confiance", "Oui, mais seulement pour la journée",
-                   "Je l'écris sur un post-it collé à l'écran"],
+                  "Non : on ne partage jamais son mot de passe, même avec un collègue",
+                  ["Oui, si c'est un collègue de confiance qui connaît bien le PGI",
+                   "Oui, mais seulement pour la journée, et je le change demain",
+                   "Je l'écris sur un post-it collé à l'écran pour qu'il le retrouve"],
                   "Règles de sécurité : seules les personnes autorisées modifient la base ; on ne partage pas son mot de passe ; la base est sauvegardée.",
                   S_RGPD)
         q_archiver = Q("Archiver",
                        f"{lignes[2]['rs']} ne travaille plus avec {nom}, mais il a des factures dans le PGI. Que fais-tu de sa fiche ?",
                        "Je l'archive : elle devient inactive et l'historique est gardé",
-                       ["Je l'efface définitivement", "Je change son nom en « ancien fournisseur »",
-                        "Je la laisse active, on ne sait jamais"],
+                       ["Je l'efface définitivement pour alléger le fichier fournisseurs",
+                        "Je change son nom en « ancien fournisseur » et je la garde active",
+                        "Je la laisse active, au cas où il reviendrait travailler avec nous"],
                        "On n'efface pas un fournisseur qui a un historique de factures : on l'archive.", S_RGPD)
         q_perime = Q("Donnée périmée",
                      f"Le délai de livraison de {lignes[0]['rs']} dans le fichier date d'il y a deux ans et a changé depuis. Quelle anomalie est-ce ?",

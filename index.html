@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Révision Bac AGOrA</title>
-  <meta name="description" content="Réviser le Bloc 2 du Bac Pro AGOrA (épreuve E2) avec des QCM.">
+  <meta name="description" content="Réviser le Bloc 2 du Bac Pro AGOrA (épreuve E2) avec des QCM et des exercices à compléter.">
   <meta name="theme-color" content="#1E3A8A">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -26,15 +26,16 @@
   <main id="app" tabindex="-1"></main>
 
   <nav class="onglets" aria-label="Navigation principale">
-    <a href="#/" data-onglet="accueil"><span aria-hidden="true">⌂</span>Accueil</a>
-    <a href="#/themes" data-onglet="themes"><span aria-hidden="true">▦</span>Thèmes</a>
-    <a href="#/revoir" data-onglet="revoir"><span aria-hidden="true">↻</span>À revoir</a>
-    <a href="#/historique" data-onglet="historique"><span aria-hidden="true">≡</span>Mes résultats</a>
+    <a href="#/" data-onglet="accueil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2zM4 19a2 2 0 0 1 2-2h13M9 7h6"/></svg>Dossiers</a>
+    <a href="#/revoir" data-onglet="revoir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>À revoir<span class="pastille" id="pastille-revoir" hidden></span></a>
+    <a href="#/historique" data-onglet="historique"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg>Mes résultats</a>
   </nav>
 
   <script src="data/referentiel.js"></script>
   <script src="data/questions.js"></script>
   <script src="data/themes.js"></script>
+  <script src="data/exercices.js"></script>
+  <script src="exercices.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -110,15 +110,15 @@ def cas():
                     S_EX)
         reconduit = dt.date(ech_c.year + 1, ech_c.month, ech_c.day) if ech_c.day < 29 else fin_mois(ech_c.year + 1, ech_c.month)
         if depasse_c:
-            bonne = f"Non : la date limite ({f(lim_c)}) est dépassée, le contrat est reconduit jusqu'au {f(reconduit)}"
+            bonne = f"Non : la date limite du {f(lim_c)} est dépassée"
             faux = [f"Oui : il suffit d'envoyer la lettre avant l'échéance du {f(ech_c)}", "Oui : on peut arrêter un contrat quand on veut",
                     f"Non : le contrat s'arrête seul le {f(ech_c)}"]
         else:
-            bonne = f"Oui, à condition de résilier au plus tard le {f(lim_c)}, comme le prévoit le contrat"
+            bonne = f"Oui, si elle résilie au plus tard le {f(lim_c)}"
             faux = [f"Non : la date limite est dépassée, le contrat est reconduit jusqu'au {f(reconduit)}",
                     f"Oui : il suffit d'arrêter de payer après le {f(ech_c)}", "Non : un contrat ne peut jamais être résilié"]
         q_peut = Q("Reconduction tacite",
-                   f"Nous sommes le {f(auj)}. {nom} peut-elle encore rendre le copieur à l'échéance du {f(ech_c)} ?",
+                   f"Nous sommes le {f(auj)}. L'entreprise peut-elle encore rendre le copieur à l'échéance du {f(ech_c)} ?",
                    bonne, faux,
                    "Pas de résiliation à temps : le contrat continue (reconduction tacite, comme le prévoit le contrat).", S_PHRASES)
         q_cout_c = Q("Coût annuel",
@@ -136,12 +136,12 @@ def cas():
                      f"{eur(mensuel)} × 12 = {eur(cout_l)} HT. Piège fréquent : oublier le × 12.",
                      "D15 · Fiche professeur, corrigé du ticket de sortie et de l'exercice")
         if total_ess > sere:
-            conseil = f"Passer à Sérénité : {eur(sere)} contre {eur(total_ess)} pour Essentiel avec les dépannages"
+            conseil = f"Passer à Sérénité : {eur(sere)} contre {eur(total_ess)} pour Essentiel"
             faux_c = [f"Garder Essentiel : {eur(ess)}, c'est moins cher que {eur(sere)}",
-                      f"Garder Essentiel : {eur(total_ess)} contre {eur(sere)}", "Les deux coûtent pareil"]
+                      f"Garder Essentiel : {eur(total_ess)} avec les dépannages, contre {eur(sere)} pour Sérénité", "Les deux coûtent pareil"]
         else:
             conseil = f"Garder Essentiel : {eur(total_ess)} avec les dépannages, contre {eur(sere)} pour Sérénité"
-            faux_c = [f"Passer à Sérénité : {eur(sere)} contre {eur(total_ess)}", f"Passer à Sérénité : le forfait Essentiel ({eur(ess)}) est trop cher",
+            faux_c = [f"Passer à Sérénité : {eur(sere)} tout compris, contre {eur(total_ess)} pour Essentiel avec les dépannages", f"Passer à Sérénité : le forfait Essentiel ({eur(ess)}) est trop cher",
                       "Les deux coûtent pareil"]
         q_comp = Q("Comparer deux contrats",
                    f"Pour la maintenance de {equip}, quel conseil donnes-tu, d'après les coûts de l'an dernier ?",
@@ -151,7 +151,7 @@ def cas():
                    S_PIEGES)
         q_alerte = Q("Alerte dans l'agenda",
                      f"À quelle date programmes-tu l'alerte pour l'abonnement {logi} ?",
-                     f"Le {f(alerte_l)}, avant la date limite du {f(lim_l)}",
+                     f"Le {f(alerte_l)}, avant la date limite",
                      [f"Le {f(ech_l)}, le jour de l'échéance", f"Le {f(lim_l + dt.timedelta(days=1))}, le lendemain de la date limite",
                       "Pas besoin d'alerte : on s'en souviendra"],
                      "On programme une alerte avant la date limite, dans l'agenda partagé. Dans l'exemple du cours : le 1er du mois de la date limite.",
@@ -163,32 +163,32 @@ def cas():
                    ["Je compare directement les deux montants", "Je prends toujours le moins cher affiché", "J'ajoute la TVA aux deux"],
                    "Piège : comparer un prix HT avec un prix TTC. On compare HT avec HT.", S_PIEGES)
         q_partage = Q("Partager l'information",
-                      f"Où {nom} doit-elle garder les dates des contrats ?",
+                      "Où l'entreprise doit-elle garder les dates des contrats ?",
                       "Dans un tableau de suivi partagé et un agenda commun",
-                      ["Dans le carnet personnel de l'assistant(e)", "Dans la tête du gérant", "Sur un post-it collé au copieur"],
+                      ["Dans le carnet personnel de l'assistant(e), qui suit tous les contrats", "Dans les courriels du gérant", "Sur un post-it collé au copieur"],
                       "Piège : garder les dates dans un carnet personnel. Un tableau partagé et un agenda commun : si quelqu'un est absent, l'équipe voit l'alerte.",
                       S_REGLES)
         q_cdd = Q("Contrat à durée déterminée",
                   f"Le contrat de {copieur} est conclu pour une durée déterminée. Peut-on l'arrêter en cours de route ?",
                   "Non : un contrat à durée déterminée s'exécute jusqu'à son terme",
-                  ["Oui, quand on veut, sans prévenir", "Oui, si on trouve moins cher", "Oui, en arrêtant de payer"],
+                  ["Oui : il suffit de prévenir le prestataire un mois avant de partir", "Oui, si on trouve moins cher", "Oui, en arrêtant de payer"],
                   "Règle : un contrat à durée déterminée s'exécute jusqu'à son terme ; on ne l'arrête pas en cours de route.", S_REGLES)
         q_lettre = Q("Lire le contrat",
                      f"Comment résilier le contrat de {copieur} ?",
-                     "Comme le contrat le prévoit, souvent par lettre recommandée, avant la date limite",
-                     ["Par un simple appel, le jour de l'échéance", "En arrêtant de payer", "En rendant le copieur sans prévenir"],
+                     "Comme le contrat le prévoit, avant la date limite",
+                     ["Par un simple appel au prestataire, le jour de l'échéance", "En arrêtant de payer les factures", "En rendant le copieur sans prévenir"],
                      "Lire le contrat : c'est lui qui fixe l'échéance, le préavis et la forme de la résiliation (souvent une lettre recommandée).",
                      S_REGLES)
         q_support = Q("Activités support",
                       f"Le copieur, le logiciel et la maintenance de {equip} : comment appelle-t-on ces tâches chez {nom} ?",
-                      "Des activités support : elles permettent à l'entreprise de bien fonctionner",
+                      "Des activités support",
                       ["Des activités de production", "Des activités commerciales", "Des activités de loisirs"],
                       "Activités support : matériel, fournitures, locaux, outils numériques. Suivre les contrats, c'est ne jamais payer pour rien et ne jamais rater une date limite.",
                       S_VOCA)
         q_preavis = Q("Préavis",
                       f"Que veut dire « préavis de {prea_c} mois » dans le contrat de {copieur} ?",
-                      "Le délai pour prévenir le prestataire avant l'échéance, si on veut arrêter",
-                      ["La durée totale du contrat", "Le délai de livraison du copieur", "Le délai pour payer la facture"],
+                      "Le délai pour prévenir le prestataire avant l'échéance",
+                      ["La durée totale du contrat, de la signature à l'échéance", "Le délai de livraison du copieur", "Le délai pour payer la facture"],
                       "Préavis : délai pour prévenir le prestataire avant l'échéance. Date limite = échéance − préavis.", S_VOCA)
         pool = [q_httc, q_partage, q_cdd, q_lettre, q_support, q_preavis]
         extras = choisir_extras(pool, i, 3)

@@ -1,6 +1,7 @@
-"""Construit data/themes.js à partir des générateurs theme_*.py.
+"""Construit data/themes.js à partir des générateurs theme_*.py et dossier_*.py.
 
 Usage : python3 outils/qcm_themes/construire.py
+- Un module par dossier du livre (10 QCM chacun).
 - Vérifie chaque QCM (10 questions, 4 choix différents, textes non vides).
 - Garde le statut et la remarque de relecture déjà présents dans data/themes.js
   (ou dans un fichier de relecture exporté, passé en argument).
@@ -16,11 +17,20 @@ RACINE = os.path.dirname(os.path.dirname(ICI))
 SORTIE = os.path.join(RACINE, "data", "themes.js")
 sys.path.insert(0, ICI)
 
-THEMES = ["2.1.1", "2.1.2", "2.1.3", "2.1.4", "2.1.5",
-          "2.2.1", "2.2.2", "2.2.3", "2.2.4", "2.2.5", "2.2.6",
-          "2.3.1", "2.3.2"]
+# dossier du livre -> (module, début du code des QCM). Les codes T2.x.y sont gardés pour ne pas perdre
+# les résultats déjà enregistrés sur les téléphones des élèves.
+DOSSIERS = {
+    "D1": ("theme_2_1_1", "T2.1.1"), "D2": ("dossier_02", "TD2"), "D3": ("theme_2_1_2", "T2.1.2"), "D4": ("theme_2_1_3", "T2.1.3"),
+    "D5": ("theme_2_1_4", "T2.1.4"), "D6": ("theme_2_1_5", "T2.1.5"), "D7": ("theme_2_2_1", "T2.2.1"),
+    "D8": ("theme_2_2_2", "T2.2.2"), "D9": ("theme_2_2_3", "T2.2.3"), "D10": ("dossier_10", "TD10"),
+    "D11": ("dossier_11", "TD11"), "D12": ("theme_2_2_5", "T2.2.5"), "D13": ("dossier_13", "TD13"),
+    "D14": ("dossier_14", "TD14"), "D15": ("theme_2_3_1", "T2.3.1"), "D16": ("theme_2_3_2", "T2.3.2"),
+}
 NB_CAS = 10
 NB_Q = 10
+# Part maximale de questions où la bonne réponse est la plus longue (le hasard donnerait environ 25 %) :
+# au-dessus, un élève pourrait deviner sans connaître le cours.
+BIAIS_MAX = 0.35
 
 
 def statuts_existants(chemins):
@@ -60,14 +70,11 @@ def main():
     cas_js = {}
     questions_js = []
     resume = []
-    for code in THEMES:
-        nom_module = "theme_" + code.replace(".", "_")
-        try:
-            module = importlib.import_module(nom_module)
-        except ModuleNotFoundError:
-            resume.append(f"{code} : pas encore écrit")
-            continue
-        assert module.COMPETENCE == code
+    trop_longues = []
+    for dossier, (nom_module, prefixe) in DOSSIERS.items():
+        module = importlib.import_module(nom_module)
+        code = module.COMPETENCE
+        plus_longues = 0
         liste = module.cas()
         for c in liste:
             c["contexte"] = elisions(c["contexte"])
@@ -83,10 +90,10 @@ def main():
         assert len(set(entreprises)) == NB_CAS, f"{code} : entreprises en double"
         enonces = set()
         for i, c in enumerate(liste, start=1):
-            serie = f"T{code}-{i:02d}"
+            serie = f"{prefixe}-{i:02d}"
             assert len(c["questions"]) == NB_Q, f"{serie} : {len(c['questions'])} questions"
             verifier_texte(c["contexte"], serie)
-            cas_js[serie] = {"competence": code, "numero": i, "entreprise": c["entreprise"],
+            cas_js[serie] = {"dossier": dossier, "competence": code, "numero": i, "entreprise": c["entreprise"],
                              "secteur": c["secteur"], "contexte": c["contexte"], "donnees": c.get("donnees", [])}
             vus = set()
             for j, q in enumerate(c["questions"], start=1):
@@ -96,18 +103,28 @@ def main():
                 assert q["question"] not in vus, f"{qid} : question en double dans le QCM"
                 vus.add(q["question"])
                 enonces.add(q["question"])
+                m = re.match(r"D\d+", q["source"])
+                assert m and m.group(0) == dossier, f"{qid} : source {q['source']!r} hors du {dossier}"
+                longueurs = [len(c) for c in q["choix"]]
+                plus_longues += longueurs[0] > max(longueurs[1:])
                 statut, remarque = connus.get(qid, ("a_relire", ""))
                 questions_js.append({
-                    "id": qid, "competence": code, "serie": serie, "notion": q["notion"],
+                    "id": qid, "dossier": dossier, "competence": code, "serie": serie, "notion": q["notion"],
                     "question": q["question"], "choix": q["choix"], "bonne": 0,
                     "explication": q["explication"], "source": q["source"],
                     "statut": statut, "remarque": remarque,
                 })
-        resume.append(f"{code} : {len(liste)} QCM, {sum(len(c['questions']) for c in liste)} questions, {len(enonces)} énoncés différents")
+        part = plus_longues / (NB_CAS * NB_Q)
+        if part > BIAIS_MAX:
+            trop_longues.append(f"{dossier} ({part:.0%})")
+        resume.append(f"{dossier} : bonne réponse la plus longue {part:.0%} · {len(liste)} QCM, {sum(len(c['questions']) for c in liste)} questions, {len(enonces)} énoncés différents")
 
+    print("\n".join(resume))
+    if trop_longues and "--sans-equilibre" not in sys.argv:
+        raise SystemExit("ARRÊT : la bonne réponse est trop souvent la plus longue : " + ", ".join(trop_longues))
     temp = SORTIE + ".tmp"
     with open(temp, "w", encoding="utf-8") as f:
-        f.write("// QCM « S'entraîner à un thème » — Bac Pro AGOrA, Bloc 2 (E2)\n")
+        f.write("// QCM par dossier du livre — Bac Pro AGOrA, Bloc 2 (E2)\n")
         f.write("// Fichier GÉNÉRÉ par outils/qcm_themes/construire.py : ne pas le modifier à la main.\n")
         f.write("// Entreprises et chiffres FICTIFS ; méthodes, formules et règles tirées des cours (voir « source »).\n")
         f.write("// La bonne réponse est le premier choix (bonne = 0) ; l'appli mélange l'ordre à l'affichage.\n")
@@ -117,7 +134,6 @@ def main():
         f.write(",\n".join(json.dumps(q, ensure_ascii=False) for q in questions_js))
         f.write("\n];\n")
     os.replace(temp, SORTIE)
-    print("\n".join(resume))
     print(f"Total : {len(cas_js)} QCM, {len(questions_js)} questions -> {SORTIE}")
 
 

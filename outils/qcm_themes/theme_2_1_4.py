@@ -38,10 +38,10 @@ ENTREPRISES = [
 ]
 
 MANQUES = {
-    "ce": "Le marquage CE",
-    "avertissement": "L'avertissement obligatoire en français (il n'y a que « Dès 3 ans »)",
+    "ce": "Le marquage CE, obligatoire sur chaque jouet",
+    "avertissement": "L'avertissement (il n'y a que « Dès 3 ans »)",
     "adresse": "L'adresse du fabricant (il n'y a que son nom)",
-    "lot": "Le numéro de lot",
+    "lot": "Le numéro de lot, pour retrouver les jouets",
 }
 CLIENT = {
     "ce": ("Votre jouet porte-t-il le marquage CE ?", "La déclaration CE de conformité signée par le fabricant"),
@@ -81,18 +81,19 @@ def cas():
                    S_ETIQ)
         q_decision = Q("Étiquette du jouet",
                        "Il manque un élément sur l'étiquette. Que fais-tu ?",
-                       f"Je ne valide pas l'étiquette et je préviens {resp} : la production ne doit pas démarrer",
-                       ["Je valide : l'élément pourra être ajouté plus tard",
-                        "Je valide si le jouet est beau et solide",
-                        "J'ajoute moi-même un faux numéro au feutre"],
+                       f"Je ne valide pas et je préviens {resp} : la production attend",
+                       ["Je valide : l'élément manquant pourra être ajouté plus tard, à la livraison",
+                        "Je valide si le jouet est beau, solide et qu'il a passé les essais",
+                        "J'ajoute moi-même l'élément au feutre sur l'étiquette et je valide"],
                        "Il manque quelque chose : je ne valide pas l'étiquette et je préviens ma responsable. "
                        "Tant que l'étiquette ne respecte pas la réglementation, la production ne démarre pas.",
                        S_ETIQ)
         if nb_sal >= 11:
             q_duerp = Q("DUERP",
                         f"{nom} a {nb_sal} salariés. Quand faut-il mettre à jour le DUERP ?",
-                        "Au moins une fois par an, et à chaque changement important des conditions de travail",
-                        ["Seulement à la création de l'entreprise", "Tous les dix ans", "Il n'est pas obligatoire"],
+                        "Au moins une fois par an, et à chaque changement important",
+                        ["Seulement à la création de l'entreprise, puis plus jamais", "Tous les dix ans, ou quand un salarié le demande",
+                         "Jamais : il n'est pas obligatoire dans cette entreprise"],
                         "Le DUERP est obligatoire dès le premier salarié ; à partir de 11 salariés, il est mis à jour au moins chaque année.",
                         S_PROF)
         else:
@@ -123,20 +124,23 @@ def cas():
 
         q_ce = Q("Marquage CE",
                  f"Qui appose le marquage CE sur le {jouet} de {nom} ?",
-                 f"Le fabricant, {nom}, sous sa propre responsabilité",
-                 ["L'État, après un contrôle", "Le distributeur qui vend le jouet", "Le laboratoire d'essais"],
+                 f"Le fabricant, {nom}, sous sa responsabilité",
+                 ["L'État, après un contrôle du jouet par ses services", f"Le distributeur qui vend le {jouet} en magasin",
+                  "Le laboratoire d'essais, après les tests EN 71"],
                  "Piège : le marquage CE n'est pas donné par l'État. Le fabricant l'appose et atteste que le jouet respecte les exigences de sécurité européennes.",
                  S_PIEGES)
         q_lot = Q("Traçabilité",
                   f"À quoi sert le numéro de lot {lot} sur l'emballage ?",
-                  "À retrouver les jouets d'un même lot et les clients qui les ont achetés, pour un rappel ciblé",
-                  ["À indiquer le prix de vente", "À prouver que le jouet a le marquage CE", "À calculer l'éco-contribution"],
+                  "À retrouver un lot et ses acheteurs, pour un rappel ciblé",
+                  ["À indiquer le prix de vente conseillé du jouet en magasin", "À prouver que le jouet a bien le marquage CE européen",
+                   "À calculer le montant de l'éco-contribution à payer"],
                   "Traçabilité : retrouver d'où vient un produit et à qui il a été vendu, pour rappeler un lot sans tout retirer.",
                   S_PROF)
         q_fds = Q("FDS",
                   f"À l'atelier de {nom}, on utilise {produit}. Quel document doit être disponible pour les salariés ?",
-                  f"La fiche de données de sécurité (FDS) de chaque produit dangereux",
-                  ["La déclaration CE de conformité", "Le numéro de lot", "L'attestation d'adhésion à l'éco-organisme"],
+                  "La fiche de données de sécurité (FDS) de chaque produit",
+                  ["La déclaration CE de conformité signée par le fabricant", "Le numéro de lot de chaque produit utilisé à l'atelier",
+                   "L'attestation d'adhésion à l'éco-organisme de la filière"],
                   "FDS : fiche de données de sécurité d'un produit dangereux (vernis, peintures, colles). Elle se range dans le classeur des FDS.",
                   S_DOM)
         domaines = [("L'éco-contribution", "L'environnement"), ("Le DUERP", "Les salariés"), ("Le marquage CE", "Le produit"),
@@ -150,15 +154,17 @@ def cas():
                   S_DOM)
         q_rep = Q("Filière REP",
                   f"Pourquoi {nom} verse-t-il une éco-contribution ?",
-                  "Pour financer le recyclage de ses jouets (filière REP : responsabilité élargie du producteur)",
-                  ["Pour obtenir le marquage CE", "Pour payer les essais EN 71", "Pour assurer ses salariés"],
+                  "Pour financer le recyclage de ses jouets (filière REP)",
+                  ["Pour obtenir le marquage CE sur ses jouets en bois", "Pour payer les essais EN 71 faits par le laboratoire",
+                   "Pour assurer ses salariés contre les accidents du travail"],
                   "Filière REP : le fabricant finance le recyclage de ses produits. Il adhère à l'éco-organisme, déclare ses quantités et paie l'éco-contribution.",
                   S_VOCA)
         q_age = Q("Avertissement",
                   f"Un collègue dit : « Sur le {jouet}, “Dès 3 ans” suffit. » A-t-il raison ?",
-                  "Non : « Dès 3 ans » est un conseil d'âge, il ne remplace pas l'avertissement obligatoire sur les moins de 36 mois",
-                  ["Oui : les deux veulent dire la même chose", "Oui : l'avertissement est facultatif",
-                   "Non : il faut écrire « Dès 5 ans »"],
+                  "Non : c'est un conseil d'âge, pas l'avertissement obligatoire",
+                  ["Oui : « Dès 3 ans » et l'avertissement veulent dire la même chose",
+                   "Oui : l'avertissement est facultatif sur les jouets en bois",
+                   "Non : il faut écrire « Dès 5 ans » pour être plus prudent"],
                   "Piège : confondre « Dès 3 ans » (conseil d'âge) et l'avertissement obligatoire « Ne convient pas aux enfants de moins de 36 mois ».",
                   S_PIEGES)
         normes = [("la mécanique", "EN 71-1"), ("l'inflammabilité", "EN 71-2"), ("les substances chimiques", "EN 71-3")]
@@ -171,16 +177,18 @@ def cas():
                    S_VOCA)
         q_2030 = Q("Évolution de la réglementation",
                    f"{resp} pense que la réglementation des jouets ne changera plus. Que lui réponds-tu ?",
-                   "Un nouveau règlement européen s'appliquera au 1er août 2030, avec un passeport numérique du produit",
-                   ["C'est vrai : les règles sont fixées pour toujours", "Le marquage CE sera supprimé en 2027",
-                    "Les jouets en bois ne sont pas concernés"],
+                   "Un nouveau règlement européen s'appliquera au 1er août 2030",
+                   ["C'est vrai : les règles sur les jouets sont fixées pour toujours",
+                    "Le marquage CE sera supprimé en 2027 et remplacé par un logo",
+                    "Les jouets en bois ne sont pas concernés par les règlements"],
                    "Piège : penser que la réglementation ne change pas. Nouveau règlement européen au 1er août 2030 : passeport numérique du produit.",
                    S_PIEGES)
         q_preuve = Q("Garder les preuves",
                      f"{nom} respecte toutes ses obligations, mais n'a gardé aucun document. Quel est le problème ?",
-                     "Sans document, l'entreprise ne peut pas prouver qu'elle respecte la règle",
-                     ["Aucun : seul compte le respect des règles", "Les documents ne servent qu'au comptable",
-                      "Il suffit de l'affirmer au téléphone"],
+                     "Sans document, elle ne peut pas prouver qu'elle respecte la règle",
+                     ["Aucun : seul compte le respect des règles, pas les papiers",
+                      "Aucun : les documents ne servent qu'au comptable de l'entreprise",
+                      "Aucun : il suffit de l'affirmer au téléphone en cas de contrôle"],
                      "Piège : oublier de garder les preuves (rapport d'essais, déclaration signée, DUERP daté, attestation d'adhésion).",
                      S_PIEGES)
 

@@ -86,20 +86,24 @@ def cas():
         q_type = Q("Note de service",
                    f"Pour la consigne « {consigne} », quel écrit prépares-tu ?",
                    "Une note de service : elle donne une consigne à appliquer",
-                   ["Une note d'information : elle informe sans consigne", "Un simple message oral, sans écrit",
-                    "Un compte rendu de réunion"],
+                   ["Une note d'information : elle informe l'équipe, sans donner aucune consigne", "Un simple message oral à la réunion, sans aucun écrit",
+                    "Un compte rendu de réunion, pour garder une trace écrite"],
                    "Une note de service donne une consigne ; une note d'information informe.", S_PHRASES)
         q_support = Q("Choisir le support",
                       f"Comment diffuses-tu cette consigne aux {nb} salariés de {equipe} ?",
                       f"Affichage dans {equipe} et annonce à {reunion}",
-                      ["Un courriel à chaque salarié", "Un fichier dans le dossier partagé seulement", "Une visioconférence"],
+                      [f"Un courriel à chaque salarié de {equipe}, avec accusé de lecture",
+                       f"Le fichier dans le dossier partagé « {espace} », sans affichage",
+                       f"Une visioconférence avec les {nb} salariés de {equipe}"],
                       f"Les salariés de {equipe} n'ont pas d'ordinateur : ils ne liraient pas le courriel. "
                       "Piège : envoyer un courriel à des salariés sans ordinateur.",
                       S_PIEGES)
         q_dest = Q("Destinataires",
                    "À qui s'adresse la note de service ?",
                    f"Aux salariés de {equipe} et à {chef}, avec une copie à la direction",
-                   ["À tout le personnel et à tous les clients", "À la direction seulement", "À tous les contacts de la messagerie"],
+                   [f"À tout le personnel de {nom} et à ses clients, pour que chacun soit informé",
+                    f"À la direction seulement, qui transmettra ensuite à {chef_prenom}",
+                    f"À tous les contacts de la messagerie de {nom}"],
                    "Destinataires : les personnes qui ont besoin de l'information, et seulement elles (dans le cours : « Inès et les opérateurs "
                    "de l'atelier ; copie à la direction »). Piège : envoyer l'information à tout le monde.",
                    S_Q2)
@@ -115,7 +119,7 @@ def cas():
                     "lieu": ("le lieu", f"« {consigne[0].upper() + consigne[1:]}, {quand}. Pour toute question, s'adresser à {chef_prenom}. »"),
                     "contact": ("la personne à qui s'adresser", f"« {consigne[0].upper() + consigne[1:]}, {quand}, {ou}. »")}
         manquant, brouillon = elements[manque]
-        autres = [v[0] for k, v in elements.items() if k != manque] + ["l'objet de la consigne"]
+        autres = [v[0] for k, v in elements.items() if k != manque] + ["l'objet précis de la consigne à appliquer"]
         q_manque = Q("Rédiger la note",
                      f"Voici le brouillon du corps de la note : {brouillon} Que manque-t-il ?",
                      manquant[0].upper() + manquant[1:],
@@ -135,41 +139,48 @@ def cas():
         q_info = Q("Note d'information",
                    f"Pour annoncer {info}, quel écrit prépares-tu ?",
                    "Une note d'information : elle informe, sans consigne",
-                   ["Une note de service : elle donne une consigne", "Un bon de commande", "Une convocation"],
+                   ["Une note de service : elle donne une consigne à appliquer", "Une convocation à une réunion pour l'annoncer de vive voix",
+                    "Un compte rendu, signé par chaque salarié"],
                    "Note d'information : un écrit qui informe, sans consigne.", S_VOCA)
         q_classe = Q("Classer l'information",
                      "Où ranges-tu la note de service une fois diffusée ?",
-                     f"Dans le bon dossier de « {espace} », avec un nom clair et des droits d'accès",
-                     ["Sur le bureau de mon ordinateur", "Dans ma messagerie personnelle", "Sur une clé USB dans mon tiroir"],
+                     f"Dans « {espace} » : bon dossier, nom clair, droits d'accès",
+                     ["Sur le bureau de mon ordinateur, dans un dossier « Notes » bien rangé",
+                      "Dans ma messagerie, en gardant le courriel envoyé à l'équipe",
+                      "Sur une clé USB que je range dans le tiroir du bureau"],
                      "Un seul endroit pour la version à jour : le dossier partagé, avec des droits d'accès.", S_REGLES)
         q_carac = Q("Note de service",
                     "Quelles sont les caractéristiques d'une note de service ?",
                     "Elle donne une consigne ; elle est datée, numérotée et signée par la direction",
-                    ["Elle informe sans consigne et n'est pas signée", "Elle est écrite à la main par un salarié",
-                     "Elle n'a ni date ni numéro"],
+                    ["Elle informe sans consigne ; elle est datée mais n'a pas besoin de signature",
+                     "Elle est rédigée par le salarié concerné et signée par son chef d'équipe",
+                     "Elle donne une consigne, sans date ni numéro, pour rester valable longtemps"],
                     "Une note de service donne une consigne ; elle est datée, numérotée et signée par la direction.", S_REGLES)
         q_sauv = Q("Sauvegarde",
                    f"« {espace} » est sauvegardé chaque nuit. À quoi sert une sauvegarde ?",
-                   "À garder une copie de sécurité pour ne rien perdre",
-                   ["À envoyer les fichiers aux clients", "À effacer les anciens fichiers", "À donner accès à tout le monde"],
+                   "À garder une copie de sécurité, pour ne rien perdre en cas de panne",
+                   ["À envoyer chaque nuit une copie des fichiers aux clients", "À effacer les anciens fichiers pour libérer de la place",
+                    "À donner accès au dossier à tout le personnel"],
                    "Sauvegarde : une copie de sécurité pour ne rien perdre.", S_VOCA)
         q_methode = Q("La méthode en 4 questions",
                       "Quelle est la première question à te poser avant de diffuser une information ?",
                       "Qui a besoin de l'information (et qui ne doit pas l'avoir) ?",
-                      ["Quelle police d'écriture choisir ?", "Combien de pages écrire ?", "Faut-il l'envoyer à tout le monde ?"],
+                      ["Quelle police et quelle mise en page choisir pour que la note soit belle ?", "Combien de pages faut-il écrire pour être complet ?",
+                       "Comment l'envoyer à tout le monde le plus vite possible ?"],
                       "Méthode : 1. qui ? 2. quand ? 3. comment les destinataires la verront ? 4. où la classer, avec quel nom et quels droits ?",
                       S_METH)
         q_local = Q("Consigne de sécurité",
                     f"Consigne pour {local} : « {secu} ». Quel support choisis-tu ?",
                     f"Un affichage dans {local}",
-                    ["Un courriel à la direction", "Une visioconférence", "Le dossier partagé seulement"],
+                    ["Un courriel à toute l'équipe, à lire sur le téléphone", "Une visioconférence avec toute l'équipe", f"Le dossier partagé « {espace} » seulement"],
                     "La consigne doit être vue sur place, au moment où on en a besoin : un affichage dans le local.",
                     S_EXO)
         q_droits = Q("Droits d'accès",
                      "Les documents d'une réunion des associés sont confidentiels. Que fais-tu ?",
-                     "Je les mets dans un dossier à accès réservé et j'envoie l'invitation dans l'agenda partagé",
-                     ["Je les affiche dans l'atelier", "Je les mets dans le dossier commun ouvert à tous",
-                      "Je les envoie à tout le personnel"],
+                     "Un dossier à accès réservé, et l'invitation dans l'agenda partagé",
+                     ["Je les affiche dans l'atelier pour que les associés les voient",
+                      "Le dossier commun ouvert à tous, et l'invitation par affichage",
+                      "Je les envoie par courriel à tout le personnel, en mettant les associés en copie cachée"],
                      "Droits d'accès : qui peut lire, qui peut modifier un dossier. Documents confidentiels : dossier à accès réservé.",
                      S_Q2)
         pool = [q_info, q_classe, q_carac, q_sauv, q_methode, q_local, q_droits]

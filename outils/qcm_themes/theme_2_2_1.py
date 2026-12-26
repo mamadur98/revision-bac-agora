@@ -66,14 +66,14 @@ def cas():
 
         q_chq = Q("Opération non pointée",
                   f"Le chèque n° {num_chq} ({eur2(chq)}) est dans le compte 512 mais pas sur le relevé. Où le places-tu dans l'état de rapprochement ?",
-                  "Côté banque, en moins (c'est un décaissement)",
-                  ["Côté banque, en plus", "Côté entreprise, en moins", "Nulle part : on l'efface"],
+                  "Côté banque, en moins (décaissement)",
+                  ["Côté banque, en plus (encaissement)", "Côté entreprise, en moins (décaissement)", "Nulle part : on l'efface du compte 512"],
                   "Chaque opération non pointée se place du côté où elle manque. Le chèque manque sur le relevé : côté banque, et on le retranche (décaissement).",
                   S_METH)
         q_vir = Q("Opération non pointée",
                   f"Le virement reçu de {client} ({eur2(vir)}) est sur le relevé mais pas dans le compte 512. Où le places-tu ?",
-                  "Côté entreprise, en plus (c'est un encaissement)",
-                  ["Côté banque, en plus", "Côté entreprise, en moins", "Côté banque, en moins"],
+                  "Côté entreprise, en plus (encaissement)",
+                  ["Côté banque, en plus (encaissement)", "Côté entreprise, en moins (décaissement)", "Côté banque, en moins (décaissement)"],
                   "Il manque chez l'entreprise : on le place côté entreprise et on l'ajoute (encaissement).",
                   S_METH)
         q_frais = Q("Frais bancaires",
@@ -115,12 +115,12 @@ def cas():
         q_reci = Q("Réciprocité",
                    f"La remise de chèques n° {num_rem} est au débit du compte 512 de {nom}. Quand elle arrivera sur le relevé de {banque}, dans quelle colonne sera-t-elle ?",
                    "Au crédit : les deux documents sont tenus en sens inverse",
-                   ["Au débit, comme chez l'entreprise", "Elle n'apparaîtra jamais sur le relevé", "Dans la colonne « Solde »"],
+                   ["Au débit : les deux documents sont tenus dans le même sens", "Elle n'apparaîtra jamais sur le relevé", "Dans la colonne « Solde »"],
                    "Réciprocité : un encaissement est au débit chez l'entreprise et au crédit sur le relevé.", S_RECI)
         q_chq_attente = Q("Chèque non encaissé",
                           f"Faut-il passer une écriture chez {nom} pour le chèque n° {num_chq} pas encore encaissé ?",
                           "Non : il est déjà enregistré ; on le surveille sur le relevé suivant",
-                          ["Oui : 401 au débit, 512 au crédit", "Oui : il faut l'annuler", "Oui : 512 au débit, 401 au crédit"],
+                          ["Oui : on l'enregistre une deuxième fois, 401 au débit et 512 au crédit", "Oui : on l'annule, 512 au débit et 401 au crédit", "Non : on le supprime du compte 512"],
                           "Piège : enregistrer un chèque pas encore encaissé. Il est déjà chez l'entreprise : ne rien faire, le surveiller.",
                           S_PIEGES)
         ecart = sbanque - s512
@@ -139,7 +139,7 @@ def cas():
         q_pointage = Q("Pointage",
                        f"Sur le relevé de {banque}, deux chèques ont le même montant. Que vérifies-tu en pointant ?",
                        "La nature et le numéro de l'opération, pas seulement le montant",
-                       ["Seulement le montant", "Seulement la date", "Rien : on pointe le premier trouvé"],
+                       ["Seulement le montant : il suffit pour reconnaître un chèque", "Seulement la date de l'opération", "Rien : on pointe le premier chèque trouvé"],
                        "Piège : pointer seulement sur le montant. On vérifie aussi la nature et le numéro (chèque, remise, virement).",
                        S_PIEGES)
         q_debiteur = Q("Solde débiteur",
@@ -151,7 +151,7 @@ def cas():
         q_depart = Q("Méthode",
                      "Quelle est la première étape du rapprochement bancaire ?",
                      "Vérifier que les soldes de départ sont égaux",
-                     ["Passer les écritures de régularisation", "Calculer les soldes rectifiés", "Appeler la banque"],
+                     ["Passer les écritures de régularisation dans le PGI", "Calculer les soldes rectifiés", "Demander un nouveau relevé à la banque"],
                      "Méthode : 1. soldes de départ égaux ; 2. pointer ; 3. placer les non pointés ; 4. soldes rectifiés égaux ; 5. enregistrer ce qui manquait.",
                      S_METH)
 
@@ -161,7 +161,7 @@ def cas():
             q_prel = Q("Opération non pointée",
                        f"Le prélèvement « {prelev[0]} » ({eur2(p)}) figure seulement sur le relevé. Que fais-tu ?",
                        "Je le place côté entreprise, en moins, puis je l'enregistre au crédit du 512",
-                       ["Je le place côté banque, en moins", "Je le place côté entreprise, en plus", "Je l'ignore"],
+                       ["Je le place côté banque, en moins, puis j'attends le relevé du mois suivant", "Je le place côté entreprise, en plus, puis je l'enregistre au débit du 512", "Je l'ignore : la banque l'a déjà enregistré"],
                        "Il manque chez l'entreprise : côté entreprise, en moins (décaissement). Étape 5 : on enregistre ce qui manquait chez l'entreprise.",
                        S_METH)
             base = base[:6] + [q_prel]

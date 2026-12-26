@@ -75,7 +75,7 @@ def cas():
         q_subv = Q("Subvention",
                    f"Comment enregistres-tu la subvention de {organisme} ({eur2(subv)}) ?",
                    "512 Banque au débit, 741 Subventions d'exploitation au crédit",
-                   ["512 Banque au débit, 701 Ventes au crédit", "741 Subventions au débit, 512 Banque au crédit",
+                   ["512 Banque au débit, 701 Ventes au crédit", "741 Subventions d'exploitation au débit, 512 Banque au crédit",
                     "512 Banque au débit, 411 Clients au crédit"],
                    "Une subvention est une aide d'un organisme public, pas une vente : compte 741. Piège : l'enregistrer comme une vente.",
                    S_PIEGES)
@@ -109,15 +109,15 @@ def cas():
                     S_VOCA)
         q_faire = Q("Écart de caisse",
                     f"Il manque {eur2(m_oubli)} dans la caisse. Que fais-tu ?",
-                    f"Je cherche la pièce oubliée (par exemple un ticket d'achat), puis je préviens {resp}",
-                    ["Je complète avec mon propre argent", "Je modifie le billetage pour qu'il soit juste",
+                    f"Je cherche la pièce oubliée et je préviens {resp}",
+                    ["Je complète avec mon propre argent, pour que la caisse soit juste", "Je modifie le billetage pour qu'il soit juste",
                      "Je n'en parle pas : c'est un petit montant"],
                     f"Piège : combler un écart avec son argent. Dans l'exemple du cours, on retrouve le ticket oublié ; ici, ce pourrait être « {oubli} ».",
                     S_PIEGES)
         q_1000 = Q("Paiement en espèces",
                    f"Un client professionnel veut payer {nom} 1 200 € en espèces. Que fais-tu ?",
-                   "Je refuse et je propose un virement ou un chèque : 1 000 € au maximum en espèces entre professionnels",
-                   ["J'accepte : les espèces sont toujours autorisées", "J'accepte si c'est un bon client", "J'accepte et je ne l'enregistre pas"],
+                   "Je refuse : entre professionnels, 1 000 € au maximum en espèces",
+                   ["J'accepte : les espèces sont toujours autorisées entre professionnels", "J'accepte si c'est un bon client", "J'accepte et je ne l'enregistre pas"],
                    "Règle : 1 000 € au maximum en espèces quand un professionnel paie ou est payé.", S_TROIS)
         q_10ans = Q("Pièces justificatives",
                     "Combien de temps garde-t-on les pièces justificatives (tickets, avis de virement) ?",
@@ -125,18 +125,18 @@ def cas():
                     "Règle : on garde les pièces justificatives 10 ans.", S_TROIS)
         q_rouge = Q("Caisse jamais créditrice",
                     f"Le brouillard de caisse de {nom} pourrait-il afficher un solde négatif ?",
-                    "Non : la caisse ne peut jamais être créditrice (« dans le rouge »)",
-                    ["Oui, si on rembourse le lendemain", "Oui, comme un compte en banque", "Oui, en fin de mois seulement"],
+                    "Non : la caisse n'est jamais créditrice, même en fin de mois",
+                    ["Oui, si on remet les espèces le lendemain", "Oui, comme un compte en banque", "Oui, en fin de mois seulement"],
                     "Règle : la caisse n'est jamais créditrice ; on ne peut pas sortir plus d'espèces qu'il n'y en a.", S_TROIS)
         q_piece = Q("Pas d'écriture sans pièce",
                     f"Un collègue te dit : « J'ai acheté de l'encre en espèces, mais j'ai perdu le ticket. Saisis 18 €. » Que fais-tu ?",
                     "Je demande la pièce : pas d'écriture sans pièce justificative",
-                    ["Je saisis 18 €, je lui fais confiance", "Je saisis 20 € pour arrondir", "Je saisis la dépense dans le journal de banque"],
+                    ["Je saisis 18 € : c'est un petit montant et je lui fais confiance", "Je saisis 20 € pour arrondir", "Je saisis la dépense dans le journal de banque"],
                     "Méthode, étape 1 : je pars d'une pièce justificative. Piège : saisir une opération sans pièce.", S_PIEGES)
         q_billetage = Q("Billetage",
                         "Qu'est-ce que le billetage ?",
                         "Le comptage des billets et des pièces de la caisse",
-                        ["La liste des factures à payer", "Le relevé envoyé par la banque", "Le ticket Z de fin de journée"],
+                        ["La liste des factures à payer, classées par échéance", "Le relevé envoyé par la banque", "Le ticket Z de fin de journée"],
                         "Billetage : comptage des billets et des pièces. On le compare au solde théorique du brouillard.", S_VOCA)
         pool = [q_1000, q_10ans, q_rouge, q_piece, q_billetage]
         extras = choisir_extras(pool, i, 3)
